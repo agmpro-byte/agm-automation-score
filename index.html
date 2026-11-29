@@ -1453,24 +1453,10 @@ body {
 </style>
 <!-- Privacy-friendly analytics by Plausible -->
 
-<script>
-  // OUR OWN VISITS ARE NEVER COUNTED (Troy 11-29: "so we're not duplicating IP hits when we're going in
-  // and fixing funnels"). Mark a browser as ours ONCE by opening this page with ?agm_internal=1
-  // (?agm_internal=0 unmarks it). A marked device sends nothing: not our pageview pixel, not Plausible.
-  // By device, not by IP: home and laptop addresses change, so an IP list goes stale.
-  window.AGM_INTERNAL = (function () {
-    try {
-      var v = new URLSearchParams(location.search).get('agm_internal');
-      if (v === '1') { localStorage.setItem('agm_internal', '1'); localStorage.setItem('plausible_ignore', 'true'); }
-      if (v === '0') { localStorage.removeItem('agm_internal'); localStorage.removeItem('plausible_ignore'); }
-      return localStorage.getItem('agm_internal') === '1';
-    } catch (e) { return false; }
-  })();
-</script>
 <script async src="https://plausible.io/js/pa-H8eZ_wVK_zPhrJ8H37l5L.js"></script>
 <script>
   window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-  if (!window.AGM_INTERNAL) plausible.init()
+  plausible.init()
 </script>
 </head>
 <body>
@@ -1833,7 +1819,6 @@ body {
 // PAGEVIEW PIXEL — fires once per session on first landing
 // ─────────────────────────────
 (function pageviewPixel() {
-  if (window.AGM_INTERNAL) return;   // our own device: never counted
   try {
     if (sessionStorage.getItem('pv_logged')) return;
     sessionStorage.setItem('pv_logged', '1');
@@ -2393,7 +2378,6 @@ function submitEmail(e) {
 }
 
 function sendEventPixel(path) {
-  if (window.AGM_INTERNAL) return;   // our own device: never counted
   try {
     let utm = {};
     try { utm = JSON.parse(sessionStorage.getItem('utm') || '{}'); } catch (e) {}

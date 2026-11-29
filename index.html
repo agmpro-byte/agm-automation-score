@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="flE9xwAnyT9ALNAidoEgjnRO2WRkM-EbxvvaAYuCkgM">  <!-- Search Console ownership, troy@agmprotools.com (Troy 11-28) -->
+<title>Contractor Automation Score | AGM Pro Tools</title>
+<meta name="description" content="A free score for your business in about five minutes: the one thing costing you the most, what to do about it this week, and an audio briefing.">
+<link rel="canonical" href="https://contractorautomationscore.com/">
+<meta property="og:site_name" content="AGM Pro Tools">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://contractorautomationscore.com/">
+<meta property="og:title" content="Contractor Automation Score | AGM Pro Tools">
+<meta property="og:description" content="A free score for your business in about five minutes: the one thing costing you the most, what to do about it this week, and an audio briefing.">
+<meta property="og:image" content="https://agm-newsletter-audio.s3.us-east-2.amazonaws.com/brand/agm-pro-tools-share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AGM Pro Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contractor Automation Score | AGM Pro Tools">
+<meta name="twitter:description" content="A free score for your business in about five minutes: the one thing costing you the most, what to do about it this week, and an audio briefing.">
+<meta name="twitter:image" content="https://agm-newsletter-audio.s3.us-east-2.amazonaws.com/brand/agm-pro-tools-share-1200x630.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* One accent (green) on neutral greys. Red / orange / yellow / blue below
+   are kept ONLY for the score tiers on the results screen. Redesign 11-17. */
+:root {
+  --bg: #0c0d0d;
+  --surface: #141615;
+  --surface-2: #1a1c1b;
+  --surface-3: #232625;
+  --border: #262928;
+  --border-light: #343836;
+  --text: #f2f3f2;
+  --text-secondary: #a9afac;
+  --text-muted: #7a817e;
+  --accent: #5cd18b;
+  --accent-hover: #7adca1;
+  --accent-ink: #05170c;
+  --accent-glow: rgba(92, 209, 139, 0.12);
+  --accent-line: rgba(92, 209, 139, 0.35);
+  --c-cost: #5cd18b;
+  --c-cash: #f2b950;
+  --c-truth: #72aaff;
+  --c-time: #c4a1ff;
+  --green: #5cd18b;
+  --blue: #3b82f6;
+  --yellow: #eab308;
+  --orange: #f97316;
+  --red: #ef4444;
+  --gold: #FFC966;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@font-face {
+  font-family: 'System';
+  src: local('-apple-system'), local('BlinkMacSystemFont'), local('Segoe UI'), local('Roboto');
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-image: radial-gradient(900px 480px at 15% -120px, rgba(92, 209, 139, 0.08), transparent 70%);
+  background-repeat: no-repeat;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Utility ─── */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ─── Header ─── */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.header .container,
+#heroSection .container { max-width: 900px; }
+
+.hero-sub, .hero-stats { max-width: 660px; }
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.logo span { color: var(--accent); }
+
+.header-cta {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--accent-line);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.header-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.header-cta:active { transform: translateY(0); }
+
+/* ─── Progress Bar ─── */
+.progress-wrap {
+  position: fixed;
+  top: 57px;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 10px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.progress-wrap.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.progress-bar-track {
+  height: 6px;
+  background: var(--surface-3);
+  width: 100%;
+  border-radius: 3px;
+  margin: 0 24px;
+  max-width: 672px;
+  align-self: center;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  border-radius: 3px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 24px 6px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.progress-step {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.progress-pct {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Sections / Steps ─── */
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 0 60px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* A hidden section must not lengthen the page (Troy 11-20): the 3,900px
+   hero, hidden behind the quiz, left thousands of pixels of blank scroll
+   under every question, so Next could land a question half off-screen. */
+.section:not(.active) {
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.section.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+  visibility: visible;
+}
+
+.section.exit-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+}
+
+/* Hero section grows with content rather than centering */
+#heroSection.active {
+  align-items: flex-start;
+  padding-top: 120px;
+  padding-bottom: 80px;
+}
+
+/* ─── Hero ─── */
+.hero-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 28px;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+
+.hero-title {
+  font-size: clamp(40px, 7vw, 68px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  margin-bottom: 20px;
+  max-width: 820px;
+  text-wrap: balance;
+}
+
+.hero-title .hl { color: var(--accent); }
+
+/* Value line under the headline */
+.hero-thesis {
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 640px;
+}
+
+.hero-thesis strong { display: block; color: var(--text); font-weight: 600; }
+
+/* ─── Four pillars: one colour each, same lightness so they sit together ─── */
+.pillars { margin-top: 72px; }
+
+.pillars-head { margin-bottom: 20px; }
+
+.pillars-title {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.pillars-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.pillar {
+  --c: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, transparent), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 22px 20px;
+  overflow: hidden;
+}
+
+.pillar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--c);
+}
+
+.p-cost  { --c: var(--c-cost); }
+.p-cash  { --c: var(--c-cash); }
+.p-truth { --c: var(--c-truth); }
+.p-time  { --c: var(--c-time); }
+
+@supports (grid-template-rows: subgrid) {
+  .pillar { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; }
+}
+
+.pillar-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c);
+  margin-bottom: 16px;
+}
+
+.pillar-tag span {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pillar-fig {
+  font-size: clamp(48px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+
+.pillar-fig span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+.pillar-body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 14px 0 18px;
+}
+
+.pillar-body .amt { color: var(--c); font-weight: 700; }
+.pillar-body strong { display: block; margin-top: 8px; color: var(--text); font-weight: 600; }
+.pillar-body .cut-tools { margin-top: 10px; }
+
+.pillar-now {
+  align-self: start;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.pillar-now b { color: var(--c); font-weight: 700; }
+
+/* Button above the fold */
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 32px;
+}
+
+.hero-cta-note { font-size: 14px; color: var(--text-muted); }
+
+/* The reader's four questions: one per pillar, same colours */
+.your-qs {
+  list-style: none;
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.your-qs li {
+  position: relative;
+  padding: 18px 0 18px 26px;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.your-qs li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+/* The turn: from our story to theirs */
+.turn { margin: 88px 0 24px; }
+
+.turn-kicker {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.turn-title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.cut-tools {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cut-tools li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 2px 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: line-through;
+  text-decoration-color: var(--text-muted);
+  text-decoration-thickness: 1.5px;
+}
+
+.hero-sub {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  max-width: 640px;
+}
+
+.hero-sub p + p { margin-top: 16px; }
+.hero-sub strong { color: var(--text); font-weight: 600; }
+
+.hero-lead {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.hero-stats {
+  display: flex;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 0 16px 20px;
+}
+
+.hero-stat:first-child { padding-left: 0; }
+.hero-stat + .hero-stat { border-left: 1px solid var(--border); }
+
+.hero-stat-num {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(92, 209, 139, 0.18);
+}
+
+.btn-primary:hover::after { opacity: 1; }
+
+.btn-primary:active { transform: translateY(0); }
+
+.btn-primary svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition);
+}
+
+.btn-primary:hover svg { transform: translateX(3px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+  background: var(--surface-2);
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 24px;
+  transition: color var(--transition);
+}
+
+.btn-back:hover { color: var(--text-secondary); }
+
+.btn-back svg { width: 14px; height: 14px; }
+
+/* ─── Quiz Card ─── */
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+}
+
+@media (max-width: 600px) { .quiz-card { padding: 24px 20px; } }
+
+.quiz-category {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.quiz-question {
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 32px;
+}
+
+.quiz-number {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Radio Options ─── */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  user-select: none;
+}
+
+.option:hover {
+  border-color: var(--border-light);
+  background: var(--surface-3);
+}
+
+.option.selected {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.option.selected .option-radio {
+  border-color: var(--accent);
+}
+
+.option.selected .option-radio::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+.option-text {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  transition: color var(--transition);
+}
+
+.option.selected .option-text { color: var(--text); }
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+.quiz-nav .btn-primary { flex: 1; max-width: 200px; }
+
+/* ─── Bonus / Intake ─── */
+.intake-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.intake-q {
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+.select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.select-option {
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.select-option:hover {
+  border-color: var(--border-light);
+  background: var(--surface-3);
+}
+
+.select-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  color: var(--text);
+}
+
+.textarea-wrap {
+  width: 100%;
+}
+
+/* ─── Number answers (discovery-v2) ─── */
+.num-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.num-field { flex: 1 1 180px; min-width: 0; }
+.num-label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.num-wrap {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 16px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  transition: border-color var(--transition);
+}
+.num-wrap:focus-within { border-color: var(--accent); }
+.num-wrap.is-unsure { opacity: 0.6; }
+.num-prefix, .num-unit { color: var(--text-muted); font-size: 16px; white-space: nowrap; }
+.num-input {
+  flex: 1; min-width: 0; padding: 16px 0; background: transparent; border: none; outline: none;
+  color: var(--text); font-family: inherit; font-size: 20px; font-weight: 600;
+}
+.num-input::placeholder { color: var(--text-muted); font-weight: 400; font-size: 16px; }
+.unsure-chip {
+  margin-top: 14px; padding: 9px 16px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+  font-family: inherit; font-size: 14px; transition: all var(--transition);
+}
+.unsure-chip:hover { border-color: var(--border-light); }
+.unsure-chip.selected { border-color: var(--accent); background: var(--accent-glow); color: var(--text); }
+/* Tap-box number answers (Troy 11-20): owners pick a box, they never type. */
+.num-group + .num-group { margin-top: 24px; }
+.num-group .num-label { margin-bottom: 10px; }
+.select-grid.num-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.select-grid.num-grid .select-option {
+  padding: 14px 6px; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.select-grid.num-grid .select-option.is-wide { grid-column: span 2; font-size: 15px; }
+.select-grid.num-grid .select-option.is-unsure { grid-column: 1 / -1; font-size: 15px; font-weight: 500; }
+.select-grid.num-grid.is-words { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.select-grid.num-grid.is-words .select-option { padding: 14px 16px; font-size: 14px; font-weight: 400; }
+
+.textarea-wrap textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+  transition: border-color var(--transition);
+  outline: none;
+}
+
+.textarea-wrap textarea:focus { border-color: var(--accent); }
+
+.textarea-wrap textarea::placeholder { color: var(--text-muted); }
+
+/* ─── Email Capture ─── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.form-input:focus { border-color: var(--accent); }
+.form-input::placeholder { color: var(--text-muted); }
+
+.form-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+/* ─── Results ─── */
+.results-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 40px;
+  width: 100%;
+  text-align: center;
+}
+
+@media (max-width: 600px) { .results-card { padding: 32px 20px; } }
+
+.score-ring {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 32px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-ring svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.score-ring-bg {
+  fill: none;
+  stroke: var(--surface-3);
+  stroke-width: 6;
+}
+
+.score-ring-fill {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 565.48;
+  transition: stroke-dashoffset 2s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.5s ease;
+}
+
+.score-number {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+}
+
+.score-of {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  border: 1px solid;
+}
+
+.tier-desc {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+/* ─── Category Bars ─── */
+.category-breakdown {
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.category-breakdown h3 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.cat-row {
+  margin-bottom: 16px;
+}
+
+.cat-row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.cat-name {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.cat-score {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-bar-track {
+  height: 8px;
+  background: var(--surface-3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cat-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Revenue Impact ─── */
+.revenue-impact {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 36px;
+  text-align: left;
+}
+
+.revenue-impact-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.revenue-impact-value {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.revenue-impact-note {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.results-ctas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.results-email-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ─── Footer ─── */
+.footer {
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 13px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Animations ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in { animation: fadeUp 0.5s ease forwards; }
+
+.stagger-1 { animation-delay: 0.1s; opacity: 0; }
+.stagger-2 { animation-delay: 0.2s; opacity: 0; }
+.stagger-3 { animation-delay: 0.3s; opacity: 0; }
+.stagger-4 { animation-delay: 0.4s; opacity: 0; }
+
+/* ─── Hero Badge ─── */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 100px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.hero-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .hero-badge { border-radius: 16px; align-items: flex-start; line-height: 1.45; }
+  .hero-badge .dot { margin-top: 6px; flex: none; }
+}
+
+/* ─── Hero Trust Row (under CTA) ─── */
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.hero-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-trust-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ─── What You'll Get (below hero) ─── */
+.hero-aside {
+  margin-top: 72px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.hero-aside-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero-aside-heading {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  line-height: 1.3;
+}
+
+.hero-aside-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.hero-aside-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hero-aside-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.hero-aside-footnote {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.hero-aside-footnote strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* ─── What you'll get + who's behind it ─── */
+.get {
+  margin-top: 96px;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--accent-line);
+  background:
+    radial-gradient(600px 260px at 0% 0%, rgba(92, 209, 139, 0.10), transparent 70%),
+    var(--surface);
+}
+
+.get-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.get-title {
+  font-size: clamp(26px, 3.6vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+.get-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.get-grid li {
+  background: var(--bg);
+  padding: 22px 22px 24px;
+}
+
+.get-n {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.get-grid h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.get-grid p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Bonuses: 05 and 06 under the four deliverables */
+.bonus-head {
+  margin: 32px 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--c-cash);
+}
+
+.bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bonus {
+  --c: var(--c-cash);
+  position: relative;
+  padding: 22px 22px 20px;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 6%, var(--bg));
+}
+
+.b-mystery { --c: var(--c-time); }
+
+.bonus .bonus-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c);
+  margin-bottom: 10px;
+}
+
+.bonus-tag span { color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bonus h3 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.bonus p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+
+.bonus code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--text);
+  background: var(--surface-3);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 0 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.bonus p + p { margin-top: 10px; }
+
+.bonus .bonus-punch {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.bonus .bonus-note {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c);
+}
+
+.get-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 28px;
+}
+
+.behind {
+  max-width: 660px;
+  margin-top: 40px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.behind-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.behind strong { color: var(--text); font-weight: 600; }
+
+/* ─── Section Transitions ─── */
+.section-transition {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding: 16px 20px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 20px;
+}
+
+.quiz-intro {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* ─── Loading Animation ─── */
+.loading-step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.loading-step.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.loading-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: transparent;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+.loading-step.visible .loading-dot {
+  background: var(--accent);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 680px) {
+  .pillar-grid { grid-template-columns: 1fr; }
+  .pillars { margin-top: 48px; }
+  .turn { margin-top: 64px; }
+  .pillar-fig { font-size: 48px; }
+  .get { padding: 26px 20px; margin-top: 64px; }
+  .get-grid { grid-template-columns: 1fr; }
+  .bonus-grid { grid-template-columns: 1fr; }
+  .get-cta .btn-primary { width: 100%; }
+  .hero-cta-row .btn-primary { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .hero-stat { padding-left: 14px; }
+  .hero-stat-num { font-size: 22px; }
+  .select-grid { grid-template-columns: 1fr 1fr; }
+  .quiz-nav { flex-wrap: wrap; }
+  .quiz-nav .btn-primary { max-width: none; flex: 1; }
+  .hero-aside { padding: 24px 20px; margin-top: 48px; }
+  .hero-aside-grid { grid-template-columns: 1fr; }
+  .hero-trust { gap: 12px; font-size: 12px; }
+}
+</style>
+<!-- Privacy-friendly analytics by Plausible -->
+
+<script async src="https://plausible.io/js/pa-H8eZ_wVK_zPhrJ8H37l5L.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="container">
+    <a href="https://agmprotools.com" class="logo" style="text-decoration:none;display:inline-flex;align-items:center"><img src="https://agm-newsletter-audio.s3.us-east-2.amazonaws.com/brand/agm-pro-tools-logo-darkbg.png" alt="AGM Pro Tools" style="height:34px;width:auto;display:block"></a>
+    <button class="header-cta" onclick="startQuiz()">Get Your Score</button>
+  </div>
+</header>
+
+<!-- Progress -->
+<div class="progress-wrap" id="progressWrap">
+  <div class="progress-info">
+    <span class="progress-step" id="progressStep">Question 1 of 32</span>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="section active" id="heroSection">
+  <div class="container">
+    <div class="hero-kicker animate-in stagger-1">
+      <span class="hero-eyebrow">The free business check</span>
+      <span class="hero-badge"><span class="dot"></span><span>Yes, another free report. <strong>Except this one skips the 40-page PDF and reads itself to you in the truck.</strong></span></span>
+    </div>
+    <h1 class="hero-title animate-in stagger-2" id="heroHeadline">We&rsquo;re cutting <span class="hl">$100K</span> in software subscriptions.</h1>
+    <p class="hero-thesis animate-in stagger-2">Your software tells you what happened yesterday. <strong>We tell you what to do tomorrow.</strong></p>
+    <div class="hero-cta-row animate-in stagger-3">
+      <button class="btn-primary" onclick="startQuiz()">Fine. Show me. <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
+      <span class="hero-cta-note">Free. Five minutes. Nobody calls you.</span>
+    </div>
+
+    <div class="pillars animate-in stagger-3">
+      <div class="pillars-head">
+        <h2 class="pillars-title">What it did for our own business</h2>
+        <p class="pillars-sub">More than cut costs. It showed us the leaks.</p>
+      </div>
+      <div class="pillar-grid">
+        <article class="pillar p-cost">
+          <p class="pillar-tag"><span>01</span>Cut the software</p>
+          <p class="pillar-fig">$100K <span>a year in software subscriptions, by our count</span></p>
+          <div class="pillar-body">
+            <p><span class="amt">Six</span> on their way out first:</p>
+            <ul class="cut-tools">
+              <li>JivoChat</li><li>Invoca</li><li>HubSpot</li><li>Broadly</li><li>Boast</li><li>DocuSign</li>
+            </ul>
+          </div>
+          <p class="pillar-now">Salesforce is the biggest of the seven, and it goes last.</p>
+        </article>
+        <article class="pillar p-cash">
+          <p class="pillar-tag"><span>02</span>Found the money</p>
+          <p class="pillar-fig">$43K <span>owed on finished jobs</span></p>
+          <div class="pillar-body"><p>Service jobs got done, and nobody asked for the money. No single system could see it.</p></div>
+          <p class="pillar-now"><b>Now:</b> a Collect payment list. Every unpaid finished job on one list, one button to collect.</p>
+        </article>
+        <article class="pillar p-truth">
+          <p class="pillar-tag"><span>03</span>Fixed the numbers</p>
+          <p class="pillar-fig">2 <span>close rates. Both official.</span></p>
+          <div class="pillar-body"><p>Two of our own reports gave us two different close rates. <strong>So which one do you coach your sales team on? Which one do you take to the bank?</strong></p></div>
+          <p class="pillar-now"><b>Now:</b> one definition for every number, used on every screen. One answer, every time.</p>
+        </article>
+        <article class="pillar p-time">
+          <p class="pillar-tag"><span>04</span>Caught who&rsquo;s waiting</p>
+          <p class="pillar-fig">33 <span>customers waiting on us</span></p>
+          <div class="pillar-body"><p>That was the first morning it ran. 25 of them had waited three days or more. <strong>Three days is plenty of time to hire someone else.</strong></p></div>
+          <p class="pillar-now"><b>Now:</b> every morning it tells us who's waiting, oldest first.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="turn animate-in stagger-3">
+      <p class="turn-kicker">We found ours. Let&rsquo;s find yours.</p>
+      <h2 class="turn-title">What can we save you?</h2>
+      <ul class="your-qs">
+        <li class="p-cost">Which subscriptions could you cancel tomorrow?</li>
+        <li class="p-cash">How much finished work hasn&rsquo;t been paid for?</li>
+        <li class="p-truth">Which of your numbers would you bet the business on?</li>
+        <li class="p-time">Who&rsquo;s waiting on you right now?</li>
+      </ul>
+    </div>
+    <div class="hero-sub animate-in stagger-3" id="heroSub">
+      <p class="hero-lead">When was the last time you sat down with another owner, someone who knows how a business like yours really runs, and got straight feedback on yours?</p>
+      <p>Probably never. Your accountant sees the books. Your crew sees the jobs. Nobody sees the whole thing. <strong>This does.</strong> 32 questions, built from 20 years of experience. <strong>Five minutes from now, you&rsquo;ll know where your business is leaking money and what to fix first.</strong></p>
+      <p>You get the one thing costing you the most, what to do about it this week, and an audio version for the truck. No 40-page PDF. Nobody calling you at dinner.</p>
+      <p><strong>If you can&rsquo;t find five minutes for that, you&rsquo;re probably not a fit for us anyway.</strong></p>
+    </div>
+    <div class="hero-stats animate-in stagger-3">
+      <div class="hero-stat">
+        <span class="hero-stat-num">5 min</span>
+        <span class="hero-stat-label">To complete</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="heroQuestionCount">32</span>
+        <span class="hero-stat-label">Questions</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">$0</span>
+        <span class="hero-stat-label">&nbsp;</span>
+      </div>
+    </div>
+    <button class="btn-primary animate-in stagger-4" onclick="startQuiz()">
+      Fine. Show me.
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="hero-trust animate-in stagger-4">
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        Free
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        Private
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        Mildly humbling
+      </div>
+    </div>
+
+    <!-- What you get -->
+    <div class="get animate-in stagger-4">
+      <p class="get-eyebrow">What you&rsquo;ll get</p>
+      <h2 class="get-title">Five minutes in. Here&rsquo;s what comes back.</h2>
+      <ol class="get-grid">
+        <li>
+          <span class="get-n">01</span>
+          <h3>Your score out of 100</h3>
+          <p>Across the five things that decide whether work turns into money: leads, quotes, getting paid, your numbers, and who chases what.</p>
+        </li>
+        <li>
+          <span class="get-n">02</span>
+          <h3>The one thing to fix first</h3>
+          <p>And how to fix it this week. From your answers, not a sales pitch.</p>
+        </li>
+        <li>
+          <span class="get-n">03</span>
+          <h3>Your numbers, read back to you</h3>
+          <p>A short audio briefing. Good for the truck.</p>
+        </li>
+        <li>
+          <span class="get-n">04</span>
+          <h3>A 30-minute walkthrough</h3>
+          <p>If you want one. If you don&rsquo;t, no hard feelings.</p>
+        </li>
+      </ol>
+
+      <p class="bonus-head">And two you didn&rsquo;t ask for</p>
+      <div class="bonus-grid">
+        <div class="bonus b-site">
+          <p class="bonus-tag"><span>05</span>Free bonus</p>
+          <h3>The first impression you never see</h3>
+          <p>Your website meets every customer before you do. We check its <code>noindex directives</code>, <code>canonical URLs</code>, <code>robots.txt</code>, <code>XML sitemap</code>, <code>crawlable links</code>, <code>TCPA and A2P 10DLC consent language</code>, <code>SSL certificate</code>, <code>HSTS header</code> and <code>mixed content</code>.</p>
+          <p class="bonus-punch">Don&rsquo;t know what half of that means? That&rsquo;s reason number five.</p>
+          <p>Every problem comes with the fix, in plain English for whoever runs your site.</p>
+          <p class="bonus-note">Add your website on the last step. It arrives as a PDF you can forward.</p>
+        </div>
+        <div class="bonus b-mystery">
+          <p class="bonus-tag"><span>06</span>Mystery bonus</p>
+          <h3>Score 60 or higher and the report changes</h3>
+          <p>Most reports are a list of what to fix. Clear 60 and yours stops being about fixes.</p>
+          <p>It shows what your systems could tell you if they finally read each other, and what one ordinary morning in your business looks like when they do.</p>
+          <p class="bonus-punch">Hint: it starts with your cash, before your coffee.</p>
+          <p>We won&rsquo;t spoil the rest. You&rsquo;ll know which report you got. You won&rsquo;t see the other one.</p>
+        </div>
+      </div>
+      <div class="get-cta">
+        <button class="btn-primary" onclick="startQuiz()">Fine. Show me. <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
+        <span class="hero-cta-note">Free. Five minutes. Nobody calls you.</span>
+      </div>
+    </div>
+
+    <div class="behind animate-in stagger-4">
+      <p class="behind-title">Who&rsquo;s behind this?</p>
+      <p><strong>AGM Pro Tools</strong>, operational intelligence for home-service businesses. We built it to run our own business first, and it found every number on this page. It reads the systems you already run (sales, scheduling, books, payments) and tells each person what to do next.</p>
+    </div>
+  </div>
+</section>
+<!-- cas-jobber variant hero removed 2026-09-25 (Jobber removed from the build; /jobber redirects to the root). -->
+
+<!-- ===== QUIZ ===== -->
+<section class="section" id="quizSection">
+  <div class="container">
+    <div class="quiz-card" id="quizCard">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== EMAIL CAPTURE ===== -->
+<section class="section" id="emailSection">
+  <div class="container">
+    <div class="quiz-card">
+      <div class="quiz-category">Last Step</div>
+      <div class="quiz-question">You made it. Where do we send your report?</div>
+      <p style="color:var(--text-muted);font-size:14px;margin:-8px 0 20px;line-height:1.6;">The one thing costing you the most, what to do about it this week, and the audio version for the truck. It lands in your inbox in about a minute.</p>
+      <form id="emailForm" onsubmit="submitEmail(event)">
+        <div class="form-group">
+          <label class="form-label" for="userName">Full Name</label>
+          <input class="form-input" type="text" id="userName" placeholder="John Smith" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userEmail">Email Address</label>
+          <input class="form-input" type="email" id="userEmail" placeholder="john@company.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userPhone">Phone <span style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+          <input class="form-input" type="tel" id="userPhone" placeholder="(555) 123-4567">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userCompany">Company <span style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+          <input class="form-input" type="text" id="userCompany" placeholder="Your company name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userWebsite">Website <span style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+          <input class="form-input" type="text" id="userWebsite" placeholder="yourcompany.com" inputmode="url" autocapitalize="off" autocorrect="off">
+          <p style="color:var(--text-muted);font-size:13px;margin:6px 0 0;line-height:1.5;">We&rsquo;ll check it for you and add a compiled snapshot of your website performance to your report.</p>
+        </div>
+        <div class="quiz-nav">
+          <button type="button" class="btn-back" onclick="goBack()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+            Back
+          </button>
+          <button type="submit" class="btn-primary">
+            Send my report
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </button>
+        </div>
+        <p class="form-note">No spam. No one calling you at dinner. Unsubscribe whenever you like.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOADING ANIMATION ===== -->
+<section class="section" id="loadingSection">
+  <div class="container">
+    <div class="quiz-card" style="text-align:left;padding:48px 32px;">
+      <div id="loadingSteps">
+        <div class="loading-step" id="loadStep1">
+          <div class="loading-dot"></div>
+          <span style="color:var(--text-secondary);font-size:16px;">Analyzing your responses...</span>
+        </div>
+        <div class="loading-step" id="loadStep2">
+          <div class="loading-dot"></div>
+          <span style="color:var(--text-secondary);font-size:16px;">Building your personalized diagnostic...</span>
+        </div>
+        <div class="loading-step" id="loadStep3">
+          <div class="loading-dot"></div>
+          <span style="color:#fff;font-size:18px;font-weight:600;">Here's what we found.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTS ===== -->
+<section class="section" id="resultsSection">
+  <div class="container">
+    <div class="results-card" id="resultsCard">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">&copy; 2026 AGM Pro Tools. All rights reserved.</div>
+
+<!-- CAS discovery questionnaire (discovery-v2). EDIT QUESTIONS HERE — the
+     page, progress bar, hero count and payload all derive from this. A
+     number question takes "choices" (Troy 11-20: owners tap boxes, they do
+     not type): each is a number, or {"label","value"} when the box needs
+     words. The box sends that exact number, so the report's "you said"
+     is what the owner tapped. "plusLast" shows the last box as "N+".
+     "Not sure" is added as a box automatically. A
+     top-level JSON ARRAY on purpose: quiz_healthcheck runs `node --check`
+     over every inline script, and an array literal is valid JS. -->
+<script type="application/json" id="casQuestions">
+[
+ {"section":"Your business","intro":"Easy ones first. Rough numbers are fine, and “not sure” is a real answer. Nobody’s grading you. Yet.",
+  "questions":[
+   {"id":"trades","type":"multi","q":"What kind of work do you do?","help":"Pick all that apply.","options":["Artificial Turf","Landscaping","Hardscape / Pavers","Pest Control","HVAC","Plumbing","Cleaning","Pool Service","Handyman","Electrical","Roofing","Fencing","Other"],"feeds":"Header; job types on every panel"},
+   {"id":"crews","type":"number","q":"How many crews or trucks do you run?","help":"A rough number is fine.","choices":[1,2,3,4,5,6,7,8,9,10],"plusLast":true,"min":0,"feeds":"Capacity read"},
+   {"id":"booked_weeks","type":"number","q":"How many weeks out are you booked right now?","help":"Today, roughly.","choices":[{"label":"We can start now","value":0},1,2,3,4,6,8,12],"plusLast":true,"min":0,"unit":"weeks","feeds":"Primary-constraint read"},
+   {"id":"systems_used","type":"multi","q":"What do you run the business on?","help":"Pick all that apply. No judgement. Okay, a little judgement.","options":["A CRM or sales software","Scheduling / field-service software","QuickBooks or other accounting software","Spreadsheets","Paper or a whiteboard","Mostly my memory"],"feeds":"Who acts on what; connection plan"},
+   {"id":"crm_software","type":"multi","q":"Which CRM or field-service software do you use?","help":"Pick all that apply. We work with most of these, so this tells us where your information already lives.","options":["Jobber","Housecall Pro","ServiceTitan","FieldRoutes","FieldPulse","Workiz","Service Fusion","ServiceM8","GoHighLevel","HubSpot","Salesforce","Other (type it)","None"],"other":"Other (type it)","otherPlaceholder":"What’s it called?","exclusive":["None"],"showIf":{"systems_used":["A CRM or sales software","Scheduling / field-service software"]},"feeds":"Names their systems in the report, briefing, email and follow-ups; FSM Platform field + fsm- tag"},
+   {"id":"accounting_software","type":"select","q":"And which accounting software keeps your books?","help":"The money side of the story lives here. So does your bookkeeper, probably.","options":["QuickBooks Online","QuickBooks Desktop","Xero","FreshBooks","Wave","Sage","Other (type it)","None"],"other":"Other (type it)","otherPlaceholder":"What’s it called?","showIf":{"systems_used":["QuickBooks or other accounting software"]},"feeds":"Names their books in the report, briefing, email and follow-ups; Accounting Platform field + acct- tag"}
+  ]},
+ {"section":"Lead to a person","intro":"A new lead just came in. The clock is running. Let’s see who answers.",
+  "questions":[
+   {"id":"leads_per_month","type":"number","q":"How many new leads come in each month?","help":"Calls, forms, referrals, everything.","choices":[5,10,20,30,50,75,100,150,200],"plusLast":true,"min":0,"feeds":"Lead to a person"},
+   {"id":"response_time","type":"select","q":"When a new lead comes in, how long until a real person gets back to them?","help":"Be honest. The lead already knows.","options":["Under 5 minutes","Under an hour","Same day","Next day","2+ days"],"feeds":"Lead to a person (scored)"},
+   {"id":"after_hours","type":"select","q":"What happens to a call or form that comes in after hours?","help":"Nights, weekends, and that one Saturday you swore you’d take off.","options":["Someone answers it that night","An automatic text goes out right away","An answering service takes a message","It goes to voicemail","It waits until morning"],"feeds":"Lead to a person (scored)"},
+   {"id":"live_answer","type":"select","q":"During business hours, how many calls does a real person answer live?","help":"Picked up while it rings, not called back later.","options":["Nearly all","Most","About half","Less than half","I don’t know"],"feeds":"Lead to a person (scored)"},
+   {"id":"profile_hours_match","type":"select","q":"Do the hours on your Google Business Profile match the hours someone actually answers the phone?","help":"On Google’s pay-per-lead ads, a call you miss in those hours can be billed as a lead.","options":["Yes","No","Not sure","We don’t have a Google profile"],"feeds":"Lead to a person (scored)"},
+   {"id":"availability_answer","type":"select","q":"If someone calls and asks “can you come out Thursday?”, can whoever answers give a straight answer on the spot?","help":"Google Maps’ AI now makes that call to check availability for homeowners.","options":["Yes, they can see the schedule","They take a message","Only the owner knows","It goes to voicemail"],"feeds":"Lead to a person (scored)"},
+   {"id":"google_ppl_ads","type":"select","q":"Do you run Google’s pay-per-lead ads (Local Services Ads)?","help":"The ads at the very top of Google marked “Google Guaranteed” or “Google Screened”.","options":["Yes","No","Not sure"],"feeds":"The report (asked, not scored)"}
+  ]},
+ {"section":"Quote follow-up","intro":"You sent the quote. They went quiet. Now what?",
+  "questions":[
+   {"id":"quotes_per_month","type":"number","q":"How many quotes go out each month?","help":"Pick the closest.","choices":[2,5,10,15,20,30,50,75,100],"plusLast":true,"min":0,"feeds":"Quote follow-up"},
+   {"id":"close_rate_of_10","type":"number","q":"Out of every 10 quotes, how many turn into a job?","help":"Your best guess is fine.","choices":[0,1,2,3,4,5,6,7,8,9,10],"min":0,"max":10,"feeds":"Quote follow-up; dollar model"},
+   {"id":"avg_job_value","type":"money","q":"What’s your average job worth?","help":"Pick the closest.","choices":[500,1000,2500,5000,7500,10000,15000,25000,50000],"plusLast":true,"feeds":"Dollar model"},
+   {"id":"followup_touches","type":"select","q":"After a quote goes quiet, how many times does the homeowner hear from you?","help":"“They’ll call if they want it” counts as none.","options":["None","1","2","3","4 or more"],"feeds":"Quote follow-up (scored)"},
+   {"id":"open_quotes","type":"pair","q":"How many quotes are open right now, and roughly what are they worth together?","help":"This is the money sitting on the table.","fields":[{"id":"open_quotes_count","label":"Open quotes","type":"number","choices":[{"label":"None","value":0},3,5,10,20,30,50,100],"plusLast":true},{"id":"open_quotes_value","label":"Total value","type":"money","choices":[5000,10000,25000,50000,100000,250000,500000,1000000],"plusLast":true,"hideIfZero":"open_quotes_count"}],"feeds":"Quote follow-up (scored)"},
+   {"id":"review_ask","type":"select","q":"When a job is finished, how do you ask for a review?","help":"New customers read your reviews before they ever call.","options":["Automatic text or email after every job","A rep sends a review link when they remember","We ask in person","We offer a discount or gift for a review","We don\u2019t really ask"],"feeds":"Follow-up story (asked, not scored)"}
+  ]},
+ {"section":"Getting paid","intro":"The job’s done. The crew went home. Did the money?",
+  "questions":[
+   {"id":"deposit_at_signing","type":"select","q":"Do you take a deposit when the contract is signed?","options":["Always","Usually","Sometimes","No"],"feeds":"Getting paid (scored)"},
+   {"id":"finish_to_invoice","type":"select","q":"When a job is finished, how long until it’s invoiced?","help":"This is where our unbilled service work was hiding.","options":["Same day","Within a week","1–2 weeks","Longer than that","Not sure"],"feeds":"Getting paid (scored)"},
+   {"id":"payment_options","type":"multi","q":"How can customers pay you?","help":"Pick all that apply.","options":["Card","Bank transfer (ACH)","Financing","Check","Cash"],"allOption":"All of the above","feeds":"Getting paid (scored)"},
+   {"id":"ar_visibility","type":"select","q":"Right now, without asking anyone, do you know who owes you money and how old the oldest unpaid invoice is?","help":"That’s your accounts receivable. Most owners find out the hard way.","options":["Yes, at a glance","I’d have to look it up","Only my bookkeeper knows","No"],"feeds":"Getting paid (scored): money owed to you"},
+   {"id":"ap_tracking","type":"select","q":"How do you keep track of the bills you owe: materials, subs, suppliers?","help":"The other half of cash flow.","options":["In the books, paid on a schedule","We pay them as they come in","Someone else handles it and I don’t see it","Honestly, they surprise us"],"feeds":"Getting paid (scored): bills you owe"}
+  ]},
+ {"section":"Numbers you can trust","intro":"Two of our reports gave two different close rates. How sure are you about yours?",
+  "questions":[
+   {"id":"close_rate_defined","type":"select","q":"Could you write down exactly how your close rate is calculated?","options":["Yes, and every report uses it","Yes, but our reports don’t agree","Roughly","No"],"feeds":"Numbers you can trust (scored)"},
+   {"id":"lead_source_of_10","type":"number","q":"When a new lead comes in, do you know how they found you?","help":"Google, a referral, the truck, a yard sign. We checked ours: about half had no source at all.","choices":[{"label":"Almost always","value":9},{"label":"Most of the time","value":7},{"label":"About half the time","value":5},{"label":"Once in a while","value":2},{"label":"We don’t track it","value":0}],"min":0,"max":10,"feeds":"Numbers you can trust (scored)"},
+   {"id":"cash_30_days","type":"select","q":"Could you say roughly how much cash the business will have 30 days from now?","help":"Gut answer. No opening the bank app.","options":["Yes, within a few thousand","Roughly","Only after an hour with the books","No idea"],"feeds":"Numbers you can trust (scored): cash flow"},
+   {"id":"pnl_frequency","type":"select","q":"How often do you look at a profit and loss report?","help":"The P&L: the report that says whether all that work actually made money.","options":["Every week","Every month","At tax time","Never"],"feeds":"Numbers you can trust (scored): profit and loss"}
+  ]},
+ {"section":"Who chases what","intro":"Last stretch. This is the part about you.",
+  "questions":[
+   {"id":"pipeline_lives_in","type":"multi","q":"Where do your leads and quotes live today?","options":["CRM or field-service software","Spreadsheets","Email inbox","Whiteboard or paper","Mostly in people’s heads"],"feeds":"Who acts on what (scored)"},
+   {"id":"owner_chase_hours","type":"select","q":"How many hours a week do you spend chasing people to find out how the business is doing?","help":"The calls, the texts, the “hey, did that ever get done?”","options":["Under 2","2–5","5–10","More than 10","I don’t want to count"],"feeds":"Who acts on what (scored); owner hours on the sample morning"},
+   {"id":"morning_wish","type":"text","q":"What do you wish you knew every morning before your day starts?","placeholder":"e.g. which quotes are going cold, who owes us money, who hasn’t been called back","feeds":"Sample morning view"},
+   {"id":"open_question","type":"text","optional":true,"q":"Anything we didn’t ask that we should know?","help":"Optional. Vent if you need to.","feeds":"The call"}
+  ]}
+]
+</script>
+
+<script>
+// ─────────────────────────────
+// UTM CAPTURE (run once on load, persist across multi-step quiz)
+// ─────────────────────────────
+(function captureUTM() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const incoming = {
+      utm_source: params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '',
+      utm_content: params.get('utm_content') || '',
+      utm_term: params.get('utm_term') || '',
+      referrer: document.referrer || ''
+    };
+    // Only overwrite if a utm_source is present this visit; otherwise preserve prior session
+    if (incoming.utm_source || !sessionStorage.getItem('utm')) {
+      sessionStorage.setItem('utm', JSON.stringify(incoming));
+    }
+  } catch (e) {}
+})();
+
+// ─────────────────────────────
+// PAGEVIEW PIXEL — fires once per session on first landing
+// ─────────────────────────────
+(function pageviewPixel() {
+  try {
+    if (sessionStorage.getItem('pv_logged')) return;
+    sessionStorage.setItem('pv_logged', '1');
+    let utm = {};
+    try { utm = JSON.parse(sessionStorage.getItem('utm') || '{}'); } catch (e) {}
+    fetch('https://agm-pro--agm-automation-score-score-app.modal.run/pixel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: window.location.pathname + window.location.search,
+        referrer: document.referrer || '',
+        utm_source: utm.utm_source || '',
+        utm_medium: utm.utm_medium || '',
+        utm_campaign: utm.utm_campaign || '',
+        user_agent: navigator.userAgent || ''
+      }),
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) {}
+})();
+
+// ─────────────────────────────
+// DATA
+// ─────────────────────────────
+
+// ─────────────────────────────
+// QUESTIONS — discovery-v2 (2026-09-25)
+// ─────────────────────────────
+// The questionnaire is DATA: the JSON block #casQuestions above. Reorder,
+// cut or reword a question there and the page, the progress bar, the hero
+// count and the payload all follow — nothing else to edit. The backend
+// (modal_automation_score.py) reads the answers by `id`; option TEXT for
+// scored selects must match its tables exactly, and the funnel harness
+// (t_discovery_options_match_quiz) fails the deploy gate on any drift.
+//
+// Every question exists to hydrate a panel of the dashboard ("feeds" on
+// each question). A question that feeds nothing gets cut, not kept.
+const QUIZ_VERSION = 'discovery-v3';
+const NOT_SURE = 'not_sure';
+const CAS_SECTIONS = JSON.parse(document.getElementById('casQuestions').textContent);
+const QUESTIONS = [];
+CAS_SECTIONS.forEach(function (sec) {
+  sec.questions.forEach(function (q, i) {
+    QUESTIONS.push(Object.assign({}, q, { section: sec.section, sectionIntro: i === 0 ? sec.intro : '' }));
+  });
+});
+
+// Kept for the (retired) full-report renderer below — pillar names/max only.
+const categories = [
+  { name: "Speed to Lead", max: 20 },
+  { name: "Quote Follow-Up", max: 20 },
+  { name: "Review Generation", max: 20 },
+  { name: "Pipeline Visibility", max: 20 },
+  { name: "Customer Reactivation", max: 20 }
+];
+
+const tiers = [
+  { min: 80, label: "Automation Leader", color: "#22c55e", desc: "Your systems are dialed in. Here’s a breakdown of where you stand and where the remaining edge is hiding." },
+  { min: 60, label: "Growth Ready", color: "#3b82f6", desc: "You’ve built solid systems, but there are specific gaps costing you real revenue. Here’s exactly where your answers tell us the money is leaking." },
+  { min: 40, label: "Opportunity Zone", color: "#eab308", desc: "Your answers reveal significant automation gaps across multiple areas. Here’s a complete breakdown of what’s costing you jobs and revenue every week." },
+  { min: 20, label: "At Risk", color: "#f97316", desc: "Several areas have no system behind them yet. Here is what your answers show, area by area." },
+  { min: 0, label: "Critical", color: "#ef4444", desc: "Most of the areas we asked about run without a system today. Here is a plain description of each gap your answers show." }
+];
+
+// ─────────────────────────────
+// STATE
+// ─────────────────────────────
+
+// Derived from the data, never typed: the live page once said "Question 1 of
+// 20" under a hero promising "23 QUESTIONS" (2026-09-25).
+const totalSteps = QUESTIONS.length;
+let currentStep = 0;
+let answers = {};   // id -> string | number | 'not_sure' | string[]
+let userData = {};
+
+// Follow-on questions (Troy 11-07: which CRM, which accounting software) carry
+// "showIf": {"systems_used": [...]} and appear only when that answer includes
+// one of the listed options. Until the source question is answered they
+// count as shown, so the "of N" only ever shrinks. currentStep indexes THIS
+// list, never QUESTIONS.
+function isShown(q) {
+  if (!q.showIf) return true;
+  return Object.keys(q.showIf).every(function (src) {
+    const v = answers[src];
+    if (v === undefined || (Array.isArray(v) && !v.length)) return true;
+    const got = Array.isArray(v) ? v : [v];
+    return q.showIf[src].some(function (o) { return got.indexOf(o) !== -1; });
+  });
+}
+function steps() { return QUESTIONS.filter(isShown); }
+function otherPicked(q) {
+  const v = answers[q.id];
+  return !!q.other && (Array.isArray(v) ? v.indexOf(q.other) !== -1 : v === q.other);
+}
+
+(function paintCounts() {
+  try {
+    var el = document.getElementById('heroQuestionCount');
+    if (el) el.textContent = String(totalSteps);
+    var ps = document.getElementById('progressStep');
+    if (ps) ps.textContent = 'Question 1 of ' + totalSteps;
+  } catch (e) {}
+})();
+
+function escHtml(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ─────────────────────────────
+// NAVIGATION
+// ─────────────────────────────
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => {
+    if (s.classList.contains('active')) {
+      s.classList.remove('active');
+      s.classList.add('exit-left');
+      setTimeout(() => s.classList.remove('exit-left'), 600);
+    }
+  });
+  setTimeout(() => {
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 80);
+}
+
+// Plausible custom events — funnel KPI goals (AGM-618). No PII, event name only.
+function paEvent(name) {
+  try { window.plausible && window.plausible(name); } catch (e) {}
+}
+
+function startQuiz() {
+  paEvent('quiz_start');
+  // Separates a visitor who LANDED from one who BEGAN. Without this, a 1%
+  // completion rate cannot distinguish a page that fails to sell the quiz
+  // from a quiz that loses people midway — two different problems.
+  try { sendEventPixel('/quiz/started'); } catch (e) {}
+  currentStep = 0;
+  showSection('quizSection');
+  document.getElementById('progressWrap').classList.add('visible');
+  renderStep();
+}
+
+function updateProgress() {
+  const n = steps().length;
+  const pct = Math.round(((currentStep + 1) / n) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressStep').textContent = `Question ${currentStep + 1} of ${n}`;
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function isAnswered(q) {
+  if (q.optional) return true;
+  if (q.type === 'pair') {
+    return q.fields.every(f => answers[f.id] !== undefined && answers[f.id] !== '');
+  }
+  const v = answers[q.id];
+  if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+  if (q.type === 'text') return typeof v === 'string' && v.trim().length > 0;
+  return v !== undefined && v !== null && v !== '';
+}
+
+function numberInput(id, label, type, spec) {
+  const v = answers[id];
+  const unsure = v === NOT_SURE;
+  const shown = (v === undefined || unsure) ? '' : v;
+  return `
+    <div class="num-field">
+      ${label ? `<label class="num-label" for="in_${id}">${escHtml(label)}</label>` : ''}
+      <div class="num-wrap ${type === 'money' ? 'is-money' : ''} ${unsure ? 'is-unsure' : ''}">
+        ${type === 'money' ? '<span class="num-prefix">$</span>' : ''}
+        <input id="in_${id}" class="num-input" type="text" inputmode="decimal" autocomplete="off"
+          placeholder="${unsure ? 'Not sure' : 'A rough number'}"
+          value="${escHtml(shown)}" data-num="${id}">
+        ${spec.unit ? `<span class="num-unit">${escHtml(spec.unit)}</span>` : ''}
+      </div>
+    </div>`;
+}
+
+// TAP-BOX NUMBER ANSWERS (Troy 11-20: owners tap boxes, they do not type —
+// a typed box let "e0" through on a phone keyboard). Each box sends the exact
+// number it shows, so the report's "you said" is what the owner tapped, and
+// "Not sure" is a box like any other answer, never a separate control.
+function hasChoices(q) {
+  return q.type === 'pair' ? q.fields.every(f => Array.isArray(f.choices)) : Array.isArray(q.choices);
+}
+function choiceValue(c) { return (c && typeof c === 'object') ? c.value : c; }
+function choiceLabel(c, i, spec, type) {
+  if (c && typeof c === 'object') return c.label;
+  let t = String(c);
+  if (type === 'money') t = c >= 1e6 ? '$' + (c / 1e6) + 'M' : c >= 1000 ? '$' + (c / 1000) + 'K' : '$' + c;
+  return (spec.plusLast && i === spec.choices.length - 1) ? t + '+' : t;
+}
+function choiceGrid(id, label, type, spec) {
+  const v = answers[id];
+  const hidden = spec.hideIfZero && answers[spec.hideIfZero] === 0;
+  // Boxes that are all words ("Most of the time") get full-size tiles.
+  const words = spec.choices.every(c => c && typeof c === 'object');
+  const tile = (key, lab, on, cls) =>
+    `<div class="select-option ${cls} ${on ? 'selected' : ''}" data-num-id="${id}" data-ci="${key}" role="button" tabindex="0" aria-pressed="${on}">${escHtml(lab)}</div>`;
+  const tiles = spec.choices.map((c, i) => {
+    const lab = choiceLabel(c, i, spec, type);
+    return tile(i, lab, v === choiceValue(c), !words && lab.length > 6 ? 'is-wide' : '');
+  }).join('') + tile('unsure', 'Not sure', v === NOT_SURE, 'is-unsure');
+  return `<div class="num-group" data-group="${id}"${hidden ? ' style="display:none"' : ''}>
+      ${label ? `<div class="num-label">${escHtml(label)}</div>` : ''}
+      <div class="select-grid num-grid${words ? ' is-words' : ''}">${tiles}</div>
+    </div>`;
+}
+// "No open quotes" answers "what are they worth" too: $0, and the second
+// set of boxes steps aside instead of asking a question with no answer.
+function syncZeroFields(q) {
+  if (q.type !== 'pair') return;
+  q.fields.forEach(f => {
+    if (!f.hideIfZero) return;
+    const zero = answers[f.hideIfZero] === 0;
+    if (zero) answers[f.id] = 0;
+    else if (answers[f.id] === 0) delete answers[f.id];
+    const grp = document.querySelector(`[data-group="${f.id}"]`);
+    if (grp) grp.style.display = zero ? 'none' : '';
+  });
+}
+
+function renderStep() {
+  updateProgress();
+  const card = document.getElementById('quizCard');
+  const list = steps();
+  const total = list.length;
+  const q = list[currentStep];
+  const isFirstOfSection = currentStep === 0 || q.section !== list[currentStep - 1].section;
+
+  let inputHTML = '';
+  if (q.type === 'select' || q.type === 'multi') {
+    const cur = answers[q.id];
+    inputHTML = `<div class="select-grid" data-q="${q.id}" data-multi="${q.type === 'multi' ? 1 : 0}">` +
+      q.options.map((o, i) => {
+        const on = q.type === 'multi' ? (Array.isArray(cur) && cur.includes(o)) : cur === o;
+        return `<div class="select-option ${on ? 'selected' : ''}" data-i="${i}" role="button" tabindex="0">${escHtml(o)}</div>`;
+      }).join('') +
+      // "All of the above" (Troy 11-20) is a shortcut, never an answer: it
+      // ticks every real option, so the payload is the same list as before.
+      (q.type === 'multi' && q.allOption
+        ? `<div class="select-option ${Array.isArray(cur) && q.options.every(o => cur.includes(o)) ? 'selected' : ''}" data-all="1" role="button" tabindex="0">${escHtml(q.allOption)}</div>`
+        : '') + '</div>';
+    if (q.other) {
+      inputHTML += `<input type="text" id="otherAnswer" class="form-input" maxlength="80" style="margin-top:12px;${otherPicked(q) ? '' : 'display:none;'}"
+        placeholder="${escHtml(q.otherPlaceholder || 'Type it here')}" value="${escHtml(answers[q.id + '_other'] || '')}">`;
+    }
+  } else if ((q.type === 'number' || q.type === 'money') && hasChoices(q)) {
+    inputHTML = choiceGrid(q.id, '', q.type, q);
+  } else if (q.type === 'pair' && hasChoices(q)) {
+    inputHTML = q.fields.map(f => choiceGrid(f.id, f.label, f.type, f)).join('');
+  } else if (q.type === 'number' || q.type === 'money') {
+    inputHTML = `<div class="num-row">${numberInput(q.id, '', q.type, q)}</div>`;
+  } else if (q.type === 'pair') {
+    inputHTML = `<div class="num-row">${q.fields.map(f => numberInput(f.id, f.label, f.type, f)).join('')}</div>`;
+  } else {
+    inputHTML = `
+      <div class="textarea-wrap">
+        <textarea id="textAnswer" placeholder="${escHtml(q.placeholder || 'Type your answer here...')}">${escHtml(answers[q.id] || '')}</textarea>
+      </div>`;
+  }
+  // The separate "Not sure" pill exists only for a typed number box; a
+  // tap-box question carries "Not sure" as one of its own boxes.
+  const numeric = (q.type === 'number' || q.type === 'money' || q.type === 'pair') && !hasChoices(q);
+  const unsureOn = numeric && (q.type === 'pair'
+    ? q.fields.every(f => answers[f.id] === NOT_SURE)
+    : answers[q.id] === NOT_SURE);
+
+  card.innerHTML = `
+    <div class="quiz-number">Question ${currentStep + 1} of ${total}</div>
+    <div class="quiz-category">${escHtml(q.section)}</div>
+    ${isFirstOfSection && q.sectionIntro ? `<div class="section-transition">${escHtml(q.sectionIntro)}</div>` : ''}
+    <div class="intake-q">${escHtml(q.q)}</div>
+    ${q.help ? `<div class="quiz-intro">${escHtml(q.help)}</div>` : ''}
+    ${inputHTML}
+    ${numeric ? `<button type="button" class="unsure-chip ${unsureOn ? 'selected' : ''}" id="unsureBtn">Not sure</button>` : ''}
+    <div class="quiz-nav">
+      ${currentStep > 0 ? `
+        <button class="btn-back" onclick="goBack()">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+          Back
+        </button>` : '<div></div>'}
+      <button class="btn-primary" id="nextBtn" onclick="nextStep()">
+        ${currentStep === total - 1 ? 'Continue' : (q.optional && !isAnswered(Object.assign({}, q, { optional: false })) ? 'Skip' : 'Next')}
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </button>
+    </div>
+  `;
+  wireStep(q);
+  syncNext();
+
+  // A new question opens at its top. Without this, Next pressed low on a
+  // long screen left the next question scrolled, its first lines hidden
+  // under the sticky progress bar (Troy 11-20).
+  try {
+    const bar = document.getElementById('progressWrap');
+    const barBottom = bar && bar.classList.contains('visible') ? bar.getBoundingClientRect().bottom : 0;
+    const top = card.getBoundingClientRect().top;
+    if (top < barBottom + 8) {
+      window.scrollTo({ top: Math.max(0, window.scrollY + top - barBottom - 16), behavior: 'smooth' });
+    }
+  } catch (e) {}
+
+  // Quick fade-in
+  card.style.opacity = 0;
+  card.style.transform = 'translateY(12px)';
+  requestAnimationFrame(() => {
+    card.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+    card.style.opacity = 1;
+    card.style.transform = 'translateY(0)';
+  });
+}
+
+// Event wiring by data attributes — never inline handlers built from option
+// text (an apostrophe in "They're just on the calendar" would break them).
+function wireStep(q) {
+  const card = document.getElementById('quizCard');
+  const grid = card.querySelector('.select-grid:not(.num-grid)');
+  if (grid) {
+    const pick = el => {
+      const opt = q.options[+el.dataset.i];
+      if (q.type === 'multi') {
+        let cur = Array.isArray(answers[q.id]) ? answers[q.id].slice() : [];
+        if (el.dataset.all) {
+          // Tapped again with everything ticked, it clears them all.
+          cur = q.options.every(o => cur.includes(o)) ? [] : q.options.slice();
+        } else {
+          cur = cur.includes(opt) ? cur.filter(x => x !== opt) : cur.concat([opt]);
+          // "None" can't sit beside a named system: picking one clears the other.
+          const excl = q.exclusive || [];
+          if (cur.includes(opt)) cur = excl.includes(opt) ? [opt] : cur.filter(x => !excl.includes(x));
+        }
+        answers[q.id] = cur;
+        const all = q.options.every(o => cur.includes(o));
+        grid.querySelectorAll('.select-option').forEach(o =>
+          o.classList.toggle('selected', o.dataset.all ? all : cur.includes(q.options[+o.dataset.i])));
+      } else {
+        answers[q.id] = opt;
+        grid.querySelectorAll('.select-option').forEach(o => o.classList.remove('selected'));
+        el.classList.add('selected');
+      }
+      const other = card.querySelector('#otherAnswer');
+      if (other) {
+        other.style.display = otherPicked(q) ? '' : 'none';
+        if (otherPicked(q)) other.focus();
+      }
+      syncNext();
+    };
+    grid.querySelectorAll('.select-option').forEach(el => {
+      el.addEventListener('click', () => pick(el));
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(el); } });
+    });
+  }
+  card.querySelectorAll('input[data-num]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const id = inp.dataset.num;
+      // Digits and one decimal point only: a stray "e" or letter never
+      // reaches the box, and an unreadable entry never counts as answered.
+      const clean = inp.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+      if (clean !== inp.value) inp.value = clean;
+      const n = Number(clean);
+      answers[id] = (clean === '' || clean === '.' || !isFinite(n)) ? undefined : n;
+      if (answers[id] === undefined) delete answers[id];
+      const chip = document.getElementById('unsureBtn');
+      if (chip) chip.classList.remove('selected');
+      inp.closest('.num-wrap').classList.remove('is-unsure');
+      syncNext();
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (isAnswered(q)) nextStep(); } });
+  });
+  card.querySelectorAll('[data-num-id]').forEach(el => {
+    const pickNum = () => {
+      const id = el.dataset.numId;
+      const spec = q.type === 'pair' ? q.fields.find(f => f.id === id) : q;
+      answers[id] = el.dataset.ci === 'unsure' ? NOT_SURE : choiceValue(spec.choices[+el.dataset.ci]);
+      el.parentNode.querySelectorAll('.select-option').forEach(o => {
+        o.classList.toggle('selected', o === el);
+        o.setAttribute('aria-pressed', o === el ? 'true' : 'false');
+      });
+      syncZeroFields(q);
+      syncNext();
+    };
+    el.addEventListener('click', pickNum);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickNum(); } });
+  });
+  const ta = card.querySelector('#textAnswer');
+  if (ta) ta.addEventListener('input', () => { answers[q.id] = ta.value; syncNext(); });
+  const other = card.querySelector('#otherAnswer');
+  if (other) {
+    other.addEventListener('input', () => { answers[q.id + '_other'] = other.value; });
+    other.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (isAnswered(q)) nextStep(); } });
+  }
+  const chip = card.querySelector('#unsureBtn');
+  if (chip) chip.addEventListener('click', () => {
+    const ids = q.type === 'pair' ? q.fields.map(f => f.id) : [q.id];
+    const turnOn = !chip.classList.contains('selected');
+    ids.forEach(id => {
+      if (turnOn) { answers[id] = NOT_SURE; } else { delete answers[id]; }
+      const inp = document.getElementById('in_' + id);
+      if (inp) {
+        inp.value = '';
+        inp.placeholder = turnOn ? 'Not sure' : 'A rough number';
+        inp.closest('.num-wrap').classList.toggle('is-unsure', turnOn);
+      }
+    });
+    chip.classList.toggle('selected', turnOn);
+    syncNext();
+  });
+}
+
+function syncNext() {
+  const btn = document.getElementById('nextBtn');
+  if (!btn) return;
+  const ok = isAnswered(steps()[currentStep]);
+  btn.disabled = !ok;
+  btn.style.opacity = ok ? '1' : '0.4';
+  btn.style.pointerEvents = ok ? 'auto' : 'none';
+}
+
+function nextStep() {
+  if (!isAnswered(steps()[currentStep])) return;
+  // DROP-OFF BEACON (2026-08-21). 261 pageviews had produced 3 completed
+  // quizzes and nothing recorded WHERE the other 258 stopped. Reuses the
+  // EXISTING /pixel endpoint and its `path` column — zero backend change.
+  // Steps are 1-based and carry the total, so "/quiz/step/4-of-23" is
+  // readable in the sheet without a decoder. No PII — a position, never an
+  // answer.
+  try { sendEventPixel('/quiz/step/' + (currentStep + 1) + '-of-' + steps().length); } catch (e) {}
+  if (currentStep < steps().length - 1) {
+    currentStep++;
+    renderStep();
+  } else {
+    // Done with questions, go to email — the last and most likely cliff, since
+    // this is where an anonymous visitor is first asked to identify themselves.
+    try { sendEventPixel('/quiz/reached-email-gate'); } catch (e) {}
+    paEvent('quiz_email_gate');
+    document.getElementById('progressWrap').classList.remove('visible');
+    showSection('emailSection');
+  }
+}
+
+function goBack() {
+  // From email section
+  const emailActive = document.getElementById('emailSection').classList.contains('active');
+  if (emailActive) {
+    currentStep = steps().length - 1;
+    showSection('quizSection');
+    document.getElementById('progressWrap').classList.add('visible');
+    renderStep();
+    return;
+  }
+  if (currentStep > 0) {
+    currentStep--;
+    renderStep();
+  }
+}
+
+// The intake payload the backend reads (discovery-v2). Numbers go as numbers,
+// "not sure" as the literal 'not_sure', multi-selects as arrays. The backend
+// fills every legacy key (industry, crew_count, avg_ticket_value, ...) from
+// these, so AGM fields, tags and the sheet keep working unchanged.
+function buildIntake() {
+  let utm = {};
+  try { utm = JSON.parse(sessionStorage.getItem('utm') || '{}'); } catch (e) {}
+  const intake = { quiz_version: QUIZ_VERSION };
+  // Only questions the owner was shown: a CRM answer left behind after he
+  // unticked "A CRM or sales software" must not ride along.
+  steps().forEach(q => {
+    const ids = q.type === 'pair' ? q.fields.map(f => f.id) : [q.id];
+    if (otherPicked(q)) ids.push(q.id + '_other');
+    ids.forEach(id => {
+      const v = answers[id];
+      if (v === undefined || v === null || v === '') return;
+      intake[id] = (typeof v === 'string') ? v.trim() : v;
+    });
+  });
+  Object.assign(intake, {
+    utm_source: utm.utm_source || '',
+    utm_medium: utm.utm_medium || '',
+    utm_campaign: utm.utm_campaign || '',
+    utm_content: utm.utm_content || '',
+    utm_term: utm.utm_term || '',
+    referrer: utm.referrer || '',
+    cas_variant: (window.CAS_VARIANT || '')
+  });
+  return intake;
+}
+
+// ─────────────────────────────
+// EMAIL + RESULTS
+// ─────────────────────────────
+
+function submitEmail(e) {
+  e.preventDefault();
+  paEvent('quiz_complete');
+  userData = {
+    name: document.getElementById('userName').value,
+    email: document.getElementById('userEmail').value,
+    phone: document.getElementById('userPhone').value || '',
+    company: (document.getElementById('userCompany') || {}).value || '',
+    website: ((document.getElementById('userWebsite') || {}).value || '').trim()
+  };
+
+  // Show loading animation sequence, then reveal results
+  showSection('loadingSection');
+  document.querySelectorAll('.loading-step').forEach(s => s.classList.remove('visible'));
+  setTimeout(() => document.getElementById('loadStep1').classList.add('visible'), 200);
+  setTimeout(() => document.getElementById('loadStep2').classList.add('visible'), 2200);
+  setTimeout(() => document.getElementById('loadStep3').classList.add('visible'), 3200);
+  setTimeout(() => {
+    showSection('resultsSection');
+    setTimeout(renderResults, 300);
+  }, 4200);
+
+  // Fire backend POST in background (AGM lead + email report + sheet + Slack)
+  const nameParts = userData.name.split(' ');
+  const contact = {
+    first_name: nameParts[0] || '',
+    last_name: nameParts.slice(1).join(' ') || '',
+    email: userData.email,
+    phone: userData.phone,
+    company: (userData.company || '').trim()
+  };
+  // discovery-v2: the owner's numbers ride in `intake`; `answers` is empty
+  // (it carried v1 option point values — the backend still scores those for
+  // the live canary and any old cached page).
+  const answerPayload = {};
+  const intake = buildIntake();
+  if (contact.company) intake.company = contact.company;
+  if (userData.website) intake.website = userData.website;
+  const SCORE_API = 'https://agm-pro--agm-automation-score-score-app.modal.run/score';
+  // Fail LOUD (2026-07-02): the old fire-and-forget .catch(() => {}) let the
+  // success screen lie for three weeks while every submission 500'd. The
+  // results page still renders optimistically (the backend takes ~30s for
+  // narration + email), but a failed delivery now shows a visible banner
+  // and fires a /score-error pixel so failures are counted server-side.
+  fetch(SCORE_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contact, answers: answerPayload, intake })
+  }).then(r => r.json().then(data => ({ httpOk: r.ok, data })))
+    .then(({ httpOk, data }) => {
+      if (httpOk && data && data.status === 'ok') {
+        if (data.contact_id) window._agmContactId = data.contact_id;
+        sendEventPixel('/completed');
+      } else {
+        showDeliveryError();
+        sendEventPixel('/score-error');
+      }
+    })
+    .catch(() => {
+      showDeliveryError();
+      sendEventPixel('/score-error');
+    });
+}
+
+function sendEventPixel(path) {
+  try {
+    let utm = {};
+    try { utm = JSON.parse(sessionStorage.getItem('utm') || '{}'); } catch (e) {}
+    fetch('https://agm-pro--agm-automation-score-score-app.modal.run/pixel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: path,
+        referrer: document.referrer || '',
+        utm_source: utm.utm_source || '',
+        utm_medium: utm.utm_medium || '',
+        utm_campaign: utm.utm_campaign || '',
+        user_agent: navigator.userAgent || ''
+      }),
+      keepalive: true
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+function showDeliveryError() {
+  try {
+    if (document.getElementById('deliveryErrorBanner')) return;
+    const banner = document.createElement('div');
+    banner.id = 'deliveryErrorBanner';
+    banner.setAttribute('role', 'alert');
+    banner.style.cssText = 'position:sticky;top:0;z-index:9999;background:#7f1d1d;color:#fff;' +
+      'padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;';
+    banner.innerHTML = 'We hit a snag delivering your report &mdash; your score email may not arrive. ' +
+      'Please email <a href="mailto:support@agmprotools.com" style="color:#fecaca;text-decoration:underline;">support@agmprotools.com</a> ' +
+      'and we’ll send it to you directly.';
+    const results = document.getElementById('resultsSection');
+    if (results && results.parentNode) {
+      results.parentNode.insertBefore(banner, results);
+    } else {
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+  } catch (e) {}
+}
+
+function renderResults() {
+  // Sample-dashboard post-submit (2026-05-27 spec, refined):
+  //   Pre-populated with realistic SAMPLE data that teases what the
+  //   contractor's actual dashboard will look like. NOT their personal
+  //   numbers — those land in their email. The visual mirrors the
+  //   structure of the personalized /report/<id> page (score wheel +
+  //   tier badge + revenue-at-risk callout + top-3 leaks + pillar bars)
+  //   so the contractor immediately sees the shape of the deliverable
+  //   they're about to open.
+  //
+  //   Clearly labeled "SAMPLE PREVIEW" so nobody mistakes the example
+  //   data for their actual quiz result. The single CTA — "Check your
+  //   email for your results" — sits directly under the dial as the
+  //   primary action.
+  //
+  //   Dark theme palette (matching the existing quiz page, line 1926):
+  //     text bright   #e8e8e8
+  //     text muted    #9ca3af
+  //     text dim      #6b7280
+  //     bg card       #141414
+  //     bg subtle     rgba(255,255,255,.03)
+  //     border        #2a2a2a
+  //     brand green   #5cd18b (one accent, 11-17 redesign)
+  //     amber         #FFC107 (sample warning)
+  //     red           #EF5350 (critical leak)
+  const card = document.getElementById('resultsCard');
+  const userEmailEl = document.getElementById('userEmail');
+  const userEmail = (userEmailEl && userEmailEl.value) || 'your inbox';
+
+  card.innerHTML = `
+    <!-- Header confirmation -->
+    <div style="text-align:center;padding:24px 16px 8px;">
+      <div style="display:inline-flex;align-items:center;justify-content:center;
+                  width:64px;height:64px;border-radius:50%;
+                  background:#5cd18b;
+                  color:#05170c;font-size:32px;font-weight:700;
+                  box-shadow:0 14px 28px rgba(92,209,139,.35);margin-bottom:16px;">✓</div>
+      <h2 style="font-size:28px;line-height:1.2;margin:0 0 10px;color:#ffffff;
+                 font-weight:800;letter-spacing:-0.02em;">
+        Your answers are in. Your score is on its way.
+      </h2>
+      <p style="font-size:16px;line-height:1.5;margin:0 0 4px;color:#9ca3af;">
+        Your report goes to this address in the next few minutes:
+      </p>
+      <p style="font-size:17px;line-height:1.4;margin:0 0 20px;color:#5cd18b;
+                font-weight:700;word-break:break-all;">${userEmail}</p>
+    </div>
+
+    <!-- SAMPLE PREVIEW divider/badge -->
+    <div style="display:flex;align-items:center;gap:12px;max-width:560px;margin:8px auto 18px;padding:0 16px;">
+      <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#2a2a2a,#2a2a2a);"></div>
+      <div style="padding:4px 12px;background:rgba(255,193,7,.12);
+                  border:1px solid rgba(255,193,7,.35);border-radius:999px;
+                  font-size:11px;color:#FFC107;font-weight:700;letter-spacing:0.08em;
+                  text-transform:uppercase;white-space:nowrap;">
+        Sample Preview
+      </div>
+      <div style="flex:1;height:1px;background:linear-gradient(90deg,#2a2a2a,#2a2a2a,transparent);"></div>
+    </div>
+    <p style="text-align:center;font-size:14px;color:#9ca3af;margin:0 auto 24px;
+              max-width:520px;padding:0 16px;line-height:1.5;">
+      A preview of what your dashboard looks like. Your actual scores are in your email.
+    </p>
+
+    <!-- Sample CAS score wheel + tier + revenue-at-risk callout -->
+    <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;
+                max-width:680px;margin:0 auto 24px;padding:0 16px;">
+
+      <!-- Wheel -->
+      <div style="position:relative;width:200px;height:200px;flex-shrink:0;">
+        <svg viewBox="0 0 200 200" style="width:100%;height:100%;">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#2a2a2a" stroke-width="14"/>
+          <circle cx="100" cy="100" r="90" fill="none"
+                  stroke="url(#sampleGrad)" stroke-width="14"
+                  stroke-dasharray="565.5" stroke-dashoffset="181"
+                  stroke-linecap="round"
+                  transform="rotate(-90 100 100)"/>
+          <defs>
+            <linearGradient id="sampleGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#2f8a55"/>
+              <stop offset="100%" stop-color="#5cd18b"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;
+                    align-items:center;justify-content:center;text-align:center;">
+          <div style="font-size:11px;color:#9ca3af;font-weight:700;text-transform:uppercase;
+                      letter-spacing:0.08em;margin-bottom:4px;">Sample Score</div>
+          <div style="font-size:64px;font-weight:900;color:#5cd18b;line-height:1;
+                      letter-spacing:-0.04em;">68</div>
+          <div style="font-size:13px;color:#9ca3af;font-weight:600;margin-top:2px;">/ 100</div>
+        </div>
+      </div>
+
+      <!-- Tier + revenue callout -->
+      <div style="flex:1;min-width:240px;">
+        <div style="display:inline-block;padding:5px 14px;border-radius:999px;
+                    background:rgba(126,231,135,.12);border:1px solid rgba(126,231,135,.35);
+                    font-size:12px;color:#5cd18b;font-weight:700;letter-spacing:0.05em;
+                    margin-bottom:14px;">GROWTH READY</div>
+        <p style="font-size:13px;color:#9ca3af;font-weight:700;text-transform:uppercase;
+                  letter-spacing:0.06em;margin:0 0 6px;">
+          Estimated monthly revenue at risk
+        </p>
+        <p style="font-size:30px;color:#ffffff;font-weight:800;line-height:1.1;margin:0;
+                  letter-spacing:-0.02em;">$3,800<span style="color:#9ca3af;font-weight:600;">–</span>$6,200<span style="color:#9ca3af;font-size:18px;font-weight:600;">/mo</span></p>
+      </div>
+    </div>
+
+    <!-- Primary CTA — directly under the dial -->
+    <div style="text-align:center;padding:0 16px 32px;">
+      <div style="display:inline-flex;align-items:center;gap:14px;padding:18px 36px;
+                  background:#5cd18b;color:#05170c;
+                  border-radius:12px;font-weight:800;font-size:19px;letter-spacing:-0.01em;
+                  box-shadow:0 14px 32px rgba(92,209,139,.40);
+                  border:1px solid rgba(126,231,135,.30);">
+        <span style="font-size:24px;">📬</span>
+        <span>Check your email for your results.</span>
+      </div>
+    </div>
+
+    <!-- Sample top-3 leaks row -->
+    <div style="max-width:680px;margin:0 auto 28px;padding:0 16px;">
+      <p style="font-size:12px;color:#9ca3af;font-weight:700;text-transform:uppercase;
+                letter-spacing:0.08em;margin:0 0 14px;text-align:center;">
+        Sample Top 3 Revenue Leaks
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+        <div style="background:rgba(239,83,80,.08);border:1px solid rgba(239,83,80,.25);
+                    border-radius:10px;padding:16px;">
+          <div style="font-size:11px;color:#EF5350;font-weight:700;letter-spacing:0.06em;
+                      text-transform:uppercase;margin-bottom:6px;">⚠ Critical</div>
+          <div style="font-size:16px;color:#e8e8e8;font-weight:700;margin-bottom:4px;">Quote Follow-Up</div>
+          <div style="font-size:22px;color:#EF5350;font-weight:800;letter-spacing:-0.01em;">$2,400<span style="font-size:13px;color:#9ca3af;font-weight:600;">/mo</span></div>
+        </div>
+        <div style="background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.25);
+                    border-radius:10px;padding:16px;">
+          <div style="font-size:11px;color:#FFC107;font-weight:700;letter-spacing:0.06em;
+                      text-transform:uppercase;margin-bottom:6px;">⚠ At Risk</div>
+          <div style="font-size:16px;color:#e8e8e8;font-weight:700;margin-bottom:4px;">Lead Response</div>
+          <div style="font-size:22px;color:#FFC107;font-weight:800;letter-spacing:-0.01em;">$1,800<span style="font-size:13px;color:#9ca3af;font-weight:600;">/mo</span></div>
+        </div>
+        <div style="background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.18);
+                    border-radius:10px;padding:16px;">
+          <div style="font-size:11px;color:#FFC107;font-weight:700;letter-spacing:0.06em;
+                      text-transform:uppercase;margin-bottom:6px;">⚠ Moderate</div>
+          <div style="font-size:16px;color:#e8e8e8;font-weight:700;margin-bottom:4px;">Pipeline Visibility</div>
+          <div style="font-size:22px;color:#FFC107;font-weight:800;letter-spacing:-0.01em;">$1,200<span style="font-size:13px;color:#9ca3af;font-weight:600;">/mo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sample pillar bars -->
+    <div style="max-width:680px;margin:0 auto 28px;padding:0 16px;">
+      <p style="font-size:12px;color:#9ca3af;font-weight:700;text-transform:uppercase;
+                letter-spacing:0.08em;margin:0 0 14px;text-align:center;">
+        Sample Pillar Breakdown
+      </p>
+      <div style="background:rgba(255,255,255,.03);border:1px solid #2a2a2a;
+                  border-radius:10px;padding:18px 20px;">
+        ${[
+          {name:'Speed to Lead',        score:14, max:20, color:'#FFC107'},
+          {name:'Quote Follow-Up',      score:8,  max:20, color:'#EF5350'},
+          {name:'Review Generation',    score:18, max:20, color:'#5cd18b'},
+          {name:'Pipeline Visibility',  score:12, max:20, color:'#FFC107'},
+          {name:'Customer Reactivation',score:16, max:20, color:'#5cd18b'},
+        ].map(p => {
+          const pct = Math.round((p.score / p.max) * 100);
+          return `
+            <div style="display:flex;align-items:center;gap:12px;padding:8px 0;">
+              <div style="flex:0 0 160px;font-size:14px;color:#e8e8e8;font-weight:600;">${p.name}</div>
+              <div style="flex:1;height:8px;background:#0a0a0a;border-radius:4px;overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:${p.color};border-radius:4px;"></div>
+              </div>
+              <div style="flex:0 0 50px;text-align:right;font-size:13px;color:#9ca3af;
+                          font-weight:700;letter-spacing:0.02em;">${p.score}<span style="color:#6b7280;">/${p.max}</span></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- What's in YOUR personalized report -->
+    <div style="max-width:560px;margin:0 auto 24px;padding:24px 20px 22px;
+                background:linear-gradient(135deg,rgba(92,209,139,.10),rgba(92,209,139,.04));
+                border:1px solid rgba(92,209,139,.25);border-radius:12px;">
+      <p style="font-size:13px;color:#5cd18b;font-weight:700;text-transform:uppercase;
+                letter-spacing:0.06em;margin:0 0 14px;text-align:center;">
+        Your Personalized Report Includes
+      </p>
+      <ul style="list-style:none;padding:0;margin:0;font-size:15px;line-height:1.6;
+                 color:#e8e8e8;">
+        <li style="padding:6px 0;display:flex;align-items:start;gap:10px;">
+          <span style="color:#5cd18b;font-weight:700;flex-shrink:0;">▸</span>
+          <span>Your score across the five areas (out of 100)</span>
+        </li>
+        <li style="padding:6px 0;display:flex;align-items:start;gap:10px;">
+          <span style="color:#5cd18b;font-weight:700;flex-shrink:0;">▸</span>
+          <span>Top 3 revenue leaks with dollar values per month</span>
+        </li>
+        <li style="padding:6px 0;display:flex;align-items:start;gap:10px;">
+          <span style="color:#5cd18b;font-weight:700;flex-shrink:0;">▸</span>
+          <span>An audio briefing of your results</span>
+        </li>
+        <li style="padding:6px 0;display:flex;align-items:start;gap:10px;">
+          <span style="color:#5cd18b;font-weight:700;flex-shrink:0;">▸</span>
+          <span>The first fix to make</span>
+        </li>
+        <li style="padding:6px 0;display:flex;align-items:start;gap:10px;">
+          <span style="color:#5cd18b;font-weight:700;flex-shrink:0;">▸</span>
+          <span>Where your business stands, and the gaps holding you back</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Spam-folder hint -->
+    <p style="text-align:center;font-size:14px;color:#6b7280;margin:0 0 20px;padding:0 24px;">
+      Don't see it in a few minutes? Check your spam folder.
+    </p>
+  `;
+}
+
+function startLaunchpadCheckout() {
+  const industryRaw = ((answers.trades || [])[0] || '').trim();
+  const industryMap = {
+    'artificial turf': 'turf',
+    'pest control': 'pest',
+  };
+  const industry = industryMap[industryRaw.toLowerCase()] || 'general';
+  const contactName = userData.name || '';
+
+  const checkoutPayload = {
+    business_name: userData.company || contactName + "'s Business",
+    contact_name: contactName,
+    contact_email: userData.email || '',
+    city: '',
+    state: '',
+    industry: industry,
+    referral_source: 'automation_score',
+    agm_contact_id: '',
+  };
+
+  const CHECKOUT_API = 'https://agm-pro--claude-orchestrator-launchpad-checkout.modal.run';
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = 'Setting up checkout...';
+  btn.disabled = true;
+
+  fetch(CHECKOUT_API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(checkoutPayload)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.checkout_url) {
+      window.location.href = data.checkout_url;
+    } else {
+      btn.textContent = 'Something went wrong — try again';
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = originalText; }, 3000);
+    }
+  })
+  .catch(() => {
+    btn.textContent = 'Connection error — try again';
+    btn.disabled = false;
+    setTimeout(() => { btn.textContent = originalText; }, 3000);
+  });
+}
+
+function animateCounter(el, target, color) {
+  let current = 0;
+  const duration = 1800;
+  const start = performance.now();
+
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    current = Math.round(eased * target);
+    el.textContent = current;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function openFullReport() {
+  const d = window._scoreData;
+  if (!d) return;
+  const { catScores, totalScore, tier, lossLow, lossHigh } = d;
+  const name = userData.name || 'there';
+  const today = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  const circumference = 2 * Math.PI * 95;
+  const ringOffset = Math.round(circumference - (circumference * totalScore / 100));
+  const revLowAnnual = (lossLow * 12).toLocaleString();
+  const revHighAnnual = (lossHigh * 12).toLocaleString();
+  const projRecovery = Math.round(lossHigh * 0.6).toLocaleString();
+  const projAnnual = (Math.round(lossHigh * 0.6) * 12).toLocaleString();
+
+  const lpParams = new URLSearchParams({name: userData.name||'', email: userData.email||'', phone: userData.phone||'', company: userData.company||''});
+  if (window._agmContactId) lpParams.set('agm_contact_id', window._agmContactId);
+  const launchpadUrl = 'https://agmpro-byte.github.io/agm-launchpad/?' + lpParams.toString();
+
+  // Troy 09-25: no unsourced statistics and no automation promises on a
+  // diagnostic. "problem" says what the answer suggests; "fix" (rendered as
+  // "Where we'd look") names what a strategy call would check, never a product.
+  const gapInsights = {
+    'Speed to Lead': {
+      desc: 'How quickly new leads get a response from your team',
+      problem: "Homeowners usually contact more than one contractor. When a new lead waits hours for a reply, the first business to answer often gets the appointment.",
+      fix: "How a new lead reaches your team, who sees it first, and what happens to it when everyone is on a job site."
+    },
+    'Quote Follow-Up': {
+      desc: 'What happens after a quote goes out',
+      problem: "Most homeowners don't decide the day a quote arrives. A quote that gets one follow-up, or none, is easy to forget while they compare.",
+      fix: "What happens to a quote after it's sent: who follows up, how often, and how you know which quotes are still open."
+    },
+    'Review Generation': {
+      desc: 'How reviews get asked for after a job',
+      problem: "New customers read your reviews before they call. How many you have, and how recent they are, shapes who picks up the phone. Reviews given in exchange for a discount or gift break Google's review policy.",
+      fix: "What happens after a job is finished: who asks for the review, when, and how you'd know if a finished job was never asked."
+    },
+    'Pipeline Visibility': {
+      desc: 'Whether you can see every open quote, its age, and status in one place',
+      problem: "When open quotes live in inboxes and spreadsheets, it's hard to see which ones are going quiet until it's too late to ask.",
+      fix: "Where your leads, quotes and booked jobs live today, and what you have to go digging for to know how the business is doing."
+    },
+    'Customer Reactivation': {
+      desc: 'Staying in touch with past customers',
+      problem: "Past customers already chose you once. If the only contact is when they call you, repeat work and referrals are left to chance.",
+      fix: "When past customers last heard from you, and whether you could pull a list of everyone you did work for two years ago."
+    }
+  };
+
+  function barClass(pct) { return pct >= 75 ? 'bar-green' : pct >= 50 ? 'bar-blue' : pct >= 25 ? 'bar-yellow' : 'bar-red'; }
+  function scoreClass(pct) { return pct >= 75 ? 'score-green' : pct >= 50 ? 'score-blue' : pct >= 25 ? 'score-yellow' : 'score-red'; }
+
+  let catHTML = '';
+  categories.forEach((cat, i) => {
+    const pct = Math.round((catScores[i] / cat.max) * 100);
+    const gap = gapInsights[cat.name] || {};
+    catHTML += `
+    <div class="cat-row">
+      <div class="cat-header"><span class="cat-name">${cat.name}</span><span class="cat-score ${scoreClass(pct)}">${catScores[i]}/${cat.max} (${pct}%)</span></div>
+      <div class="cat-bar-track"><div class="cat-bar-fill ${barClass(pct)}" style="width:${pct}%;"></div></div>
+      <div class="cat-desc">${gap.desc || ''}</div>
+    </div>`;
+  });
+
+  // Sort by score ascending for gap analysis
+  const sorted = categories.map((cat, i) => ({ name: cat.name, score: catScores[i], max: cat.max, pct: Math.round((catScores[i]/cat.max)*100) }))
+    .sort((a, b) => a.pct - b.pct);
+  const weakest = sorted[0].name;
+  const fsm = ((answers.pipeline_lives_in || []).join(', ') || 'your current software');
+
+  let gapHTML = '';
+  sorted.forEach((s, i) => {
+    const gap = gapInsights[s.name] || {};
+    const severity = s.pct < 25 ? ['var(--red-dim)', 'var(--red)', 'Needs Attention'] : ['var(--yellow-dim)', 'var(--yellow)', 'Room to Grow'];
+    gapHTML += `
+    <div class="gap-card" style="border-left-color:${severity[1]}">
+      <div class="gap-card-header"><h3>${s.name} (${s.score}/${s.max})</h3><span class="gap-score-badge" style="background:${severity[0]};color:${severity[1]};">${severity[2]}</span></div>
+      <div class="gap-section"><div class="gap-section-label problem">What This Means</div><p>${gap.problem || ''}</p></div>
+      <div class="gap-section"><div class="gap-section-label fix">Where we'd look</div><p>${gap.fix || ''}</p></div>
+    </div>`;
+  });
+  // Split gap cards: first 3 on page 4, remaining on page 5
+  const gapCards = sorted.map((s, i) => {
+    const gap = gapInsights[s.name] || {};
+    const severity = s.pct < 25 ? ['var(--red-dim)', 'var(--red)', 'Needs Attention'] : ['var(--yellow-dim)', 'var(--yellow)', 'Room to Grow'];
+    return `<div class="gap-card" style="border-left-color:${severity[1]}">
+      <div class="gap-card-header"><h3>${s.name} (${s.score}/${s.max})</h3><span class="gap-score-badge" style="background:${severity[0]};color:${severity[1]};">${severity[2]}</span></div>
+      <div class="gap-section"><div class="gap-section-label problem">What This Means</div><p>${gap.problem || ''}</p></div>
+      <div class="gap-section"><div class="gap-section-label fix">Where we'd look</div><p>${gap.fix || ''}</p></div>
+    </div>`;
+  });
+
+  const pageHeader = `<div class="page-header"><span class="page-header-brand">AGM Pro Tools</span><span class="page-header-url">agmprotools.com</span></div>`;
+  const pageFooter = (pg) => `<div class="page-footer"><span>AGMProTools.com | Contractor Automation Score &mdash; Prepared for ${name}</span><span>Page ${pg} of 6</span></div>`;
+
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contractor Automation Score &mdash; ${name}</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--bg-card:#141414;--bg-card-alt:#1a1a1a;--border:#2a2a2a;--text:#e8e8e8;--text-muted:#999;--text-dim:#666;--green:#4CAF50;--green-dim:rgba(76,175,80,0.15);--blue:#42A5F5;--blue-dim:rgba(66,165,245,0.15);--yellow:#FFC107;--yellow-dim:rgba(255,193,7,0.12);--red:#EF5350;--red-dim:rgba(239,83,80,0.12);--white:#fff}
+html{font-size:15px}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+.page{width:8.5in;min-height:11in;margin:0 auto;padding:0.75in 0.85in;position:relative;display:flex;flex-direction:column}.page+.page{page-break-before:always}
+h1{font-size:2.4rem;font-weight:700;letter-spacing:-0.02em;line-height:1.15;color:var(--white)}h2{font-size:1.65rem;font-weight:700;letter-spacing:-0.015em;line-height:1.2;color:var(--white);margin-bottom:0.5rem}h3{font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:0.35rem}h4{font-size:0.95rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem}p{color:var(--text);margin-bottom:0.75rem}
+.text-muted{color:var(--text-muted)}.text-dim{color:var(--text-dim)}.text-green{color:var(--green)}.text-small{font-size:0.85rem}.text-xs{font-size:0.75rem}
+.mt-1{margin-top:0.5rem}.mt-2{margin-top:1rem}.mt-3{margin-top:1.5rem}.mb-1{margin-bottom:0.5rem}.mb-2{margin-bottom:1rem}.flex{display:flex}.gap-2{gap:1rem}.text-center{text-align:center}
+.divider{height:1px;background:var(--border);margin:1.25rem 0}.divider-accent{height:2px;background:linear-gradient(90deg,var(--green),transparent);margin:1rem 0}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.25rem}.card-flush{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem}
+.cover{justify-content:center;align-items:center;text-align:center}.cover-brand{font-size:0.8rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--green);margin-bottom:1.5rem}.cover h1{font-size:2.8rem;margin-bottom:0.4rem}.cover h2.cover-title{font-size:2.8rem;font-weight:700;letter-spacing:-0.02em;line-height:1.15;color:var(--white);margin-bottom:0.4rem}.cover-subtitle{font-size:1.2rem;color:var(--text-muted);margin-bottom:2.5rem}
+.score-ring-wrap{position:relative;width:220px;height:220px;margin:0 auto 1.5rem}.score-ring-bg{fill:none;stroke:var(--border);stroke-width:10}.score-ring-fg{fill:none;stroke:var(--green);stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;stroke-dasharray:597}.score-ring-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}.score-ring-number{font-size:3.2rem;font-weight:800;color:var(--white);line-height:1}.score-ring-max{font-size:1rem;color:var(--text-dim);margin-top:0.15rem}
+.tier-badge{display:inline-block;padding:0.4rem 1.5rem;border-radius:100px;font-weight:700;font-size:1rem;letter-spacing:0.04em;color:var(--white);margin-bottom:2.5rem}
+.cover-footer{margin-top:auto;padding-top:2rem;color:var(--text-dim);font-size:0.8rem}
+.exec-grid{display:grid;grid-template-columns:1fr 240px;gap:1.5rem;margin-top:1rem}.callout-box{background:var(--green-dim);border:1px solid rgba(76,175,80,0.3);border-radius:10px;padding:1.25rem;text-align:center}.callout-amount{font-size:1.8rem;font-weight:800;color:var(--green);line-height:1.2}.callout-label{font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem;text-transform:uppercase;letter-spacing:0.06em}
+.stat-item{padding:0.65rem 0;border-bottom:1px solid var(--border)}.stat-item:last-child{border-bottom:none}.stat-label{font-size:0.75rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em}.stat-value{font-size:1rem;font-weight:600;color:var(--white);margin-top:0.1rem}
+.cat-row{margin-bottom:1.35rem}.cat-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.35rem}.cat-name{font-weight:600;color:var(--white);font-size:1rem}.cat-score{font-weight:700;font-size:0.95rem}.cat-bar-track{height:14px;background:var(--bg-card-alt);border-radius:7px;overflow:hidden;border:1px solid var(--border)}.cat-bar-fill{height:100%;border-radius:7px}.cat-desc{font-size:0.8rem;color:var(--text-dim);margin-top:0.3rem}
+.bar-green{background:linear-gradient(90deg,#43A047,#66BB6A)}.bar-blue{background:linear-gradient(90deg,#1E88E5,#42A5F5)}.bar-yellow{background:linear-gradient(90deg,#F9A825,#FDD835)}.bar-red{background:linear-gradient(90deg,#E53935,#EF5350)}
+.score-green{color:var(--green)}.score-blue{color:var(--blue)}.score-yellow{color:var(--yellow)}.score-red{color:var(--red)}
+.legend{display:flex;gap:1.5rem;margin-top:1rem;padding:0.75rem 1rem;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)}.legend-item{display:flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--text-muted)}.legend-dot{width:10px;height:10px;border-radius:50%}
+.gap-card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.25rem;border-left:4px solid var(--red)}.gap-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem}.gap-card h3{font-size:1.1rem;margin-bottom:0}.gap-score-badge{padding:0.2rem 0.75rem;border-radius:100px;font-size:0.8rem;font-weight:700}.gap-section{margin-bottom:0.75rem}.gap-section:last-child{margin-bottom:0}.gap-section-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.25rem}.gap-section-label.problem{color:var(--red)}.gap-section-label.fix{color:var(--green)}.gap-section p{font-size:0.9rem;margin-bottom:0;color:var(--text);line-height:1.55}
+.step-list{counter-reset:steps;list-style:none;padding:0}.step-list li{counter-increment:steps;display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}.step-list li:last-child{border-bottom:none}.step-list li::before{content:counter(steps);flex-shrink:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--green-dim);color:var(--green);border-radius:50%;font-weight:700;font-size:0.95rem;border:1px solid rgba(76,175,80,0.3)}.step-content h3{font-size:1rem;margin-bottom:0.15rem}.step-content p{font-size:0.88rem;color:var(--text-muted);margin-bottom:0}
+.roi-table{width:100%;border-collapse:collapse;margin-top:0.5rem}.roi-table tr{border-bottom:1px solid var(--border)}.roi-table tr:last-child{border-bottom:none}.roi-table td{padding:0.75rem 0;font-size:0.95rem}.roi-table td:first-child{color:var(--text-muted)}.roi-table td:last-child{text-align:right;font-weight:600;color:var(--white)}.roi-table tr.highlight td{color:var(--green);font-weight:700;font-size:1.05rem}.roi-table tr.highlight td:first-child{color:var(--green)}
+.cta-box{background:linear-gradient(135deg,rgba(76,175,80,0.12),rgba(76,175,80,0.04));border:2px solid rgba(76,175,80,0.4);border-radius:12px;padding:1.75rem;text-align:center;margin-top:1.5rem}.cta-box h3{font-size:1.3rem;color:var(--white);margin-bottom:0.5rem}.cta-box p{color:var(--text-muted);font-size:0.95rem;margin-bottom:0.75rem}.cta-link{display:inline-block;background:var(--green);color:var(--white);text-decoration:none;padding:0.65rem 2rem;border-radius:8px;font-weight:700;font-size:1rem;letter-spacing:0.02em}
+.page-footer{margin-top:auto;padding-top:1rem;display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;color:var(--text-dim);border-top:1px solid var(--border)}
+.page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}.page-header-brand{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--green)}.page-header-url{font-size:0.7rem;color:var(--text-dim);letter-spacing:0.04em}
+@media print{html{font-size:13px}body{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{width:100%;min-height:auto;height:100vh;margin:0;padding:0.6in 0.7in;page-break-after:always;page-break-inside:avoid}.page:last-child{page-break-after:auto}.gap-card{page-break-inside:avoid}}
+@page{size:letter;margin:0}
+</style></head><body>
+
+<!-- PAGE 1: COVER -->
+<div class="page cover">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+    <div class="cover-brand">AGM Pro Tools</div>
+    <h2 class="cover-title">Contractor<br>Automation Score</h2>
+    <div class="divider-accent" style="width:80px;margin:1rem auto 1.5rem;"></div>
+    <p class="cover-subtitle">Prepared for <strong style="color:var(--white);">${name}</strong></p>
+    <p class="text-dim text-small" style="margin-bottom:2.5rem;">${today}</p>
+    <div class="score-ring-wrap">
+      <svg viewBox="0 0 220 220" width="220" height="220">
+        <circle class="score-ring-bg" cx="110" cy="110" r="95"/>
+        <circle class="score-ring-fg" cx="110" cy="110" r="95" style="stroke:${tier.color};stroke-dashoffset:${ringOffset};"/>
+      </svg>
+      <div class="score-ring-label">
+        <div class="score-ring-number">${totalScore}</div>
+        <div class="score-ring-max">out of 100</div>
+      </div>
+    </div>
+    <div class="tier-badge" style="background:${tier.color};">${tier.label}</div>
+  </div>
+  <div class="cover-footer"><div>Powered by <strong style="color:var(--green);">AGM Pro Tools</strong></div><div style="margin-top:0.3rem;">agmprotools.com</div></div>
+</div>
+
+<!-- PAGE 2: EXECUTIVE SUMMARY -->
+<div class="page">
+  ${pageHeader}
+  <h4>Executive Summary</h4>
+  <h2>Your Score: ${totalScore}/100 &mdash; <span style="color:${tier.color}">${tier.label}</span></h2>
+  <div class="divider-accent" style="width:60px;"></div>
+  <div class="exec-grid">
+    <div>
+      <p style="font-size:1.02rem;line-height:1.7;color:var(--text);">${tier.desc}</p>
+      <div class="callout-box mt-3">
+        <div class="callout-amount">$${lossLow.toLocaleString()} &mdash; $${lossHigh.toLocaleString()}</div>
+        <div class="callout-label">Estimated Recoverable Revenue Per Month</div>
+        <div style="height:1px;background:rgba(76,175,80,0.25);margin:0.75rem 0;"></div>
+        <div class="callout-amount">$${revLowAnnual} &mdash; $${revHighAnnual}</div>
+        <div class="callout-label">Estimated Recoverable Revenue Per Year</div>
+      </div>
+    </div>
+    <div class="card" style="align-self:start;">
+      <h4 style="margin-bottom:0.75rem;font-size:0.7rem;">Business Snapshot</h4>
+      <div class="stat-item"><div class="stat-label">Avg. Job</div><div class="stat-value">${answers.avg_job_value != null && answers.avg_job_value !== 'not_sure' ? '$' + Number(answers.avg_job_value).toLocaleString() : 'Not provided'}</div></div>
+      <div class="stat-item"><div class="stat-label">Crews</div><div class="stat-value">${answers.crews != null && answers.crews !== 'not_sure' ? answers.crews : 'Not provided'}</div></div>
+      <div class="stat-item"><div class="stat-label">Leads & quotes live in</div><div class="stat-value">${escHtml((answers.pipeline_lives_in || []).join(', ') || 'Not provided')}</div></div>
+      <div class="stat-item"><div class="stat-label">Leads / mo</div><div class="stat-value">${answers.leads_per_month != null && answers.leads_per_month !== 'not_sure' ? answers.leads_per_month : 'Not provided'}</div></div>
+      <div class="stat-item"><div class="stat-label">Wants to know every morning</div><div class="stat-value">${escHtml(answers.morning_wish || 'Not provided')}</div></div>
+    </div>
+  </div>
+  ${pageFooter(2)}
+</div>
+
+<!-- PAGE 3: CATEGORY BREAKDOWN -->
+<div class="page">
+  ${pageHeader}
+  <h4>Category Breakdown</h4>
+  <h2>Where You Stand</h2>
+  <div class="divider-accent" style="width:60px;"></div>
+  <p class="text-muted text-small mb-2">Each category is scored based on your quiz responses. The bar color indicates performance tier: green (75%+), blue (50-74%), yellow (25-49%), red (below 25%).</p>
+  ${catHTML}
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div> Strong (75%+)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--blue);"></div> Moderate (50\u201374%)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--yellow);"></div> Weak (25\u201349%)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red);"></div> Critical (<25%)</div>
+  </div>
+  ${pageFooter(3)}
+</div>
+
+<!-- PAGE 4: GAP ANALYSIS (Part 1) -->
+<div class="page">
+  ${pageHeader}
+  <h4>Gap Analysis</h4>
+  <h2>Where You're Losing Revenue</h2>
+  <div class="divider-accent" style="width:60px;"></div>
+  <p class="text-muted text-small mb-2">The following categories scored below 50%, indicating significant automation gaps. Each gap represents recoverable revenue your business is leaving on the table.</p>
+  ${gapCards.slice(0, 3).join('')}
+  ${pageFooter(4)}
+</div>
+
+<!-- PAGE 5: GAP ANALYSIS (Part 2) -->
+<div class="page">
+  ${pageHeader}
+  <h4>Gap Analysis (continued)</h4>
+  <h2>Additional Improvement Areas</h2>
+  <div class="divider-accent" style="width:60px;"></div>
+  ${gapCards.slice(3).join('')}
+  <div class="card mt-3" style="border-left:3px solid var(--green);">
+    <p class="text-small" style="margin-bottom:0;color:var(--text-muted);">
+      <strong style="color:var(--green);">Note:</strong> Statistics referenced in this assessment are derived from published industry research including the MIT/InsideSales.com Lead Response Study (2007), Harvard Business Review (2011), BrightLocal Consumer Review Surveys (2023\u20132024), and Bain &amp; Company customer acquisition research.
+    </p>
+  </div>
+  ${pageFooter(5)}
+</div>
+
+<!-- PAGE 6: ROADMAP + CTA -->
+<div class="page">
+  ${pageHeader}
+  <h4>Your Automation Roadmap</h4>
+  <h2>Recommended Next Steps</h2>
+  <div class="divider-accent" style="width:60px;"></div>
+  <ol class="step-list">
+    <li><div class="step-content"><h3>Share this report with your team</h3><p>Your operations manager, office staff, or whoever handles customer communication needs to see these numbers. The gaps aren't visible from the field.</p></div></li>
+    <li><div class="step-content"><h3>Identify your biggest dollar gap</h3><p>Your weakest area is ${weakest} \u2014 this is where the most revenue is sitting. Focus here first.</p></div></li>
+    <li><div class="step-content"><h3>Book a strategy call to build your roadmap</h3><p>In 30 minutes, we'll map your score against your ${fsm} setup and build a prioritized plan starting with ${weakest.toLowerCase()}.</p></div></li>
+  </ol>
+  <div class="divider mt-2"></div>
+  <div class="cta-box">
+    <h3 style="color:#fff;">Check this against your real numbers</h3>
+    <p style="color:rgba(255,255,255,0.9);">Everything in this report is an estimate from your answers. On a 30-minute strategy call we go through them with you, confirm or correct each one, and show you where we'd look first. We don't talk pricing until we've talked about your business.</p>
+    <a href="https://link.agmpro.com/widget/bookings/pro-tools-strategy-call" class="cta-link" style="background:#fff;color:#059669;border-radius:8px;padding:14px 32px;text-decoration:none;display:inline-block;font-weight:600;">Book a strategy call</a>
+    <p class="text-xs mt-2" style="margin-bottom:0;color:rgba(255,255,255,0.5);">Your full report, with the audio version, is on its way to <strong style="color:rgba(255,255,255,0.7);">${userData.email || 'your email'}</strong>.</p>
+  </div>
+  ${pageFooter(6)}
+</div>
+
+</body></html>`;
+
+  const w = window.open('', '_blank');
+  w.document.write(html);
+  w.document.close();
+}
+</script>
+</body>
+</html>

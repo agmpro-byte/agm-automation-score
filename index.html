@@ -1467,6 +1467,14 @@ body {
     } catch (e) { return false; }
   })();
 
+  // CONSENT (Troy 11-29): Google Analytics never runs for visitors in the EEA, the UK or Switzerland (Google
+  // works out the region). Tag Manager's Google tags also REQUIRE analytics_storage, so denied = they don't fire.
+  // Advertising storage is denied for everyone. Must run before Tag Manager loads.
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
   // GOOGLE TAG MANAGER (Troy 11-29: "put Tag Manager on both of those pages"). Container GTM-TF4MWTL8
   // (troy@agmprotools.com) carries GA4 "AGM Pro Tools websites" (G-Q6S1M4L5WY) and the funnel-step
   // events. A device marked as ours never loads it, so GA4 never sees us either.
@@ -1756,7 +1764,7 @@ body {
 </section>
 
 <!-- Footer -->
-<div class="footer">&copy; 2026 AGM Pro Tools. All rights reserved.</div>
+<div class="footer">&copy; 2026 AGM Pro Tools. All rights reserved. &nbsp;&middot;&nbsp; <a href="https://agmprotools.com/privacy" target="_blank" rel="noopener" style="color:inherit">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="https://agmprotools.com/cookies" target="_blank" rel="noopener" style="color:inherit">Cookie Policy</a></div>
 
 <!-- CAS discovery questionnaire (discovery-v2). EDIT QUESTIONS HERE — the
      page, progress bar, hero count and payload all derive from this. A
